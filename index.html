@@ -179,7 +179,7 @@ canvas.wave{width:100%;height:96px;display:block;border-radius:12px;background:v
 .bar2 b{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
 footer{color:var(--soft);font-size:13px;text-align:center;padding:0 16px 28px}
 </style>
-<footer>Protótipo · versão 24 · o áudio é processado no seu aparelho e não sai dele<br><span id="savest"></span></footer>
+<footer>Protótipo · versão 26 · o áudio é processado no seu aparelho e não sai dele<br><span id="savest"></span></footer>
 
 <script>
 {
@@ -516,6 +516,22 @@ async function amb(buf,o){
   });
   r.info=`Reverb de ${n1(o.rev)} s, ${Math.round(o.wet*100)}% de mistura, sem grave embolado`;return r;
 }
+/* ambiência para música já mixada (vídeo de celular): sala curta, só do meio, sem grave nem agudo, dose medida */
+async function ambFull(buf,o){
+  if(!o.lvl){const r=scaled(buf,1);r.info='Sem ambiência: o som original';return r}
+  const sr=buf.sampleRate,len=buf.length,M=mono(buf),md=M.getChannelData(0);
+  // a sala só recebe som quando há música: nas pausas a entrada fecha, para não encher o ruído de fundo
+  const bl=blocks(M,.01),nb=bl.dbs.length,fl=bl.pct(.1),top=bl.pct(.95),th=Math.max(fl+10,top-35),send=mk(1,len,sr),sd=send.getChannelData(0);
+  let g=0;const at=1-Math.exp(-1/(sr*.01)),rl=1-Math.exp(-1/(sr*.25));
+  for(let i=0;i<len;i++){const v=bl.dbs[Math.min(nb-1,Math.floor(i/bl.n))]>th?1:0;g+=(v-g)*(v>g?at:rl);sd[i]=md[i]*g}
+  const wet=await render(send,2,c=>{const pd=c.createDelay(.1),cv=c.createConvolver();pd.delayTime.value=o.pre;cv.normalize=false;cv.buffer=impulse(c,o.rev);
+    return series([bq(c,'highpass',380),bq(c,'highpass',380),bq(c,'lowpass',5500),pd,cv,bq(c,'lowpass',5000),bq(c,'highpass',300)])});
+  // dose pela energia: a sala fica sempre o mesmo tanto abaixo da música, seja qual for a gravação
+  let ed=0,ew=0;for(let c=0;c<2;c++){const a=buf.getChannelData(Math.min(c,buf.numberOfChannels-1)),w=wet.getChannelData(c);for(let i=0;i<len;i+=4){ed+=a[i]*a[i];ew+=w[i]*w[i]}}
+  const k=ew>0?Math.sqrt(ed/ew)*un(o.lvl):0,r=mk(2,len,sr);
+  for(let c=0;c<2;c++){const a=buf.getChannelData(Math.min(c,buf.numberOfChannels-1)),w=wet.getChannelData(c),d=r.getChannelData(c);for(let i=0;i<len;i++)d[i]=a[i]+w[i]*k}
+  r.info=`${o.t} de ${n1(o.rev)} s, ${-o.lvl} dB abaixo da música, só nos médios e fechando nas pausas`;return r;
+}
 /* andamento (BPM) pelo ritmo das sílabas/batidas */
 function bpmOf(buf){
   const bl=blocks(mono(buf),.01).dbs,n=bl.length,on=new Float32Array(n);
@@ -629,10 +645,12 @@ async function masterEq(buf,tg){ // EQ de master: completa só o que falta, com 
   c[1]=clamp(c[1],m[1]-tg[1]>3?-3:-1.5,1.5);c[2]=clamp(c[2],m[2]-tg[2]>3?-3:-1.5,1.5); // embolado claro (3 dB acima do alvo): pode tirar até 3 dB
   const sib=m[5]>tg[5]+1.5; /* só trava se a faixa dos "S" estiver claramente acima do normal */
   c[6]=clamp((tg[6]-m[6])*.7,-2,sib?2:5); /* ar: centrado em 11 kHz, cobre de 8 a 16 kHz e passa longe dos "S" */
+  const cut=m[6]<tg[6]-15&&m[5]<tg[5]-12; /* gravação sem agudos (vídeo comprimido, celular): subir ali só realça chiado e artefato */
+  if(cut){c[6]=Math.min(c[6],1);c[5]=Math.min(c[5],1.5)}
   const list=[...c.slice(0,6).map((g,i)=>['peaking',TBF[i],g,i<3?1.4:1.2]),['peaking',11500,c[6],1.5],['highshelf',15000,c[6]*.6]];
   const r=await render(buf,buf.numberOfChannels,x=>eqChain(x,list));
   const big=c.map((g,i)=>[g,i]).filter(([g])=>Math.abs(g)>=.8).sort((a,b)=>Math.abs(b[0])-Math.abs(a[0])).slice(0,4);
-  r.info=big.length?'EQ '+big.map(([g,i])=>`${i===6?'ar (10 kHz+)':TBN[i]} ${sg(g)} dB`).join(' · '):'EQ: já no alvo';return r;
+  r.info=big.length?'EQ '+big.map(([g,i])=>`${i===6?'ar (10 kHz+)':TBN[i]} ${sg(g)} dB`).join(' · '):'EQ: já no alvo';if(cut)r.info+=' · a gravação veio sem agudos acima de ~5 kHz: não dá para recriar, então não forcei';return r;
 }
 async function master(buf,o){
   const fc=S.form==='master'?(T.full.choices||{}):{},eqDone=!o.ref&&fc.feq,glueDone=fc.fdin&&fc.fdin!=='sem';
@@ -812,8 +830,15 @@ const mkF=()=>[
   intro:'Por último, a <b>abertura</b>.',
   learn:'Se a música foi gravada em estéreo, eu abro o que já existe. Se veio em mono (comum em vídeo de celular), crio uma abertura que não some em mono.',
   opts:()=>({orig:{t:'Original',d:'Mantém como está.',w:0,keep:1},aberto:{t:'Aberto',d:'Abre um pouco.',w:.2},largo:{t:'Largo',d:'Bem mais aberto.',w:.4}}),
-  rec:()=>['aberto','Uma abertura leve, a <b>Aberto</b>, deixa a música maior sem perder o foco.'],
-  apply:(b,o)=>width(b,o)}
+  rec:()=>{const b=T.full.base;if(b.numberOfChannels>1){const L=b.getChannelData(0),R=b.getChannelData(1);let a=0,x=0,y=0;for(let i=0;i<L.length;i+=8){a+=L[i]*R[i];x+=L[i]*L[i];y+=R[i]*R[i]}if(a/Math.sqrt(x*y+1e-12)<.8)return['orig','Sua gravação <b>já veio aberta</b>: sugiro <b>Original</b>, para não sumir quando alguém ouvir no celular.']}return['aberto','Uma abertura leve, a <b>Aberto</b>, deixa a música maior sem perder o foco.']},
+  apply:(b,o)=>width(b,o)},
+ {k:'famb',n:'Ambiência',ask:'full',
+  what:'Uma sala bem sutil em volta do som, para vídeo de celular não soar seco e colado.',
+  intro:'Agora a <b>ambiência</b>: um pouco de espaço em volta, sem embolar.',
+  learn:'Numa música já mixada, o reverb pega tudo junto. Por isso aqui ele é uma sala curta, que recebe só os médios (sem grave e sem agudo, que embolam e chiam), fica bem abaixo da música e fecha nas pausas para não realçar o ruído de fundo. A ideia é você sentir o espaço, não ouvir o efeito.',
+  opts:()=>({nenhuma:{t:'Nenhuma',d:'O som como foi gravado.',lvl:0},sutil:{t:'Sala sutil',d:'Só um ar em volta. Quase não se nota, mas se sente.',lvl:-19,rev:.7,pre:.018},media:{t:'Sala média',d:'Espaço mais presente, como uma sala bonita.',lvl:-15,rev:1.05,pre:.024}}),
+  rec:()=>T.full.hasRev?['nenhuma','Como sua gravação <b>já tem o eco da sala</b>, sugiro <b>Nenhuma</b>: somar outra sala embola.']:['sutil','Gravação seca: a <b>Sala sutil</b> dá espaço sem chamar atenção. Ouça a <b>Média</b> se quiser mais.'],
+  apply:(b,o)=>ambFull(b,{...o,t:o.lvl>-17?'Sala média':'Sala sutil'})}
 ];
 const STEPS={voz:mkV('voz'),voz2:mkV('voz2'),vio:mkG('vio'),vio2:mkG('vio2'),full:mkF()};
 const MIXSTEP={k:'enc',n:'Encontro',t:'mix',pans:1,
@@ -1381,7 +1406,7 @@ function done(){
   const fmtNote=()=>{const n=$('#dlnote');if(n)n.textContent=S.fmt==='wav'&&dl&&dl.own?'WAV 24-bit, direto: a qualidade original do master.':S.fmt==='wav'?'O WAV vem dentro de um .zip: por segurança, o app aqui no Claude só pode entregar WAV assim. Publicado no seu próprio endereço, ele sai direto.':'MP3 em 320 kbps: o melhor MP3 possível, abre em qualquer aparelho.'};
   S.fmt=S.fmt||'mp3';if(dl)fmtNote();
   $$('[data-f]').forEach(b=>b.onclick=()=>{S.fmt=b.dataset.f;$$('[data-f]').forEach(x=>x.classList.toggle('on',x===b));fmtNote()});
-  const save=async(buf,fn)=>{const note=$('#dlnote');note.textContent='Preparando o arquivo…';await wait(30);
+  const save=async(buf,fn)=>{const note=$('#dlnote');note.textContent='Conferindo seu acesso…';if(!await stillOk()){note.textContent='';return}note.textContent='Preparando o arquivo…';await wait(30);
     try{
       if(S.fmt==='wav')await dl.save(dl.own?{filename:fn+'.wav',data:new Blob([wav24(buf)],{type:'audio/wav'})}:{filename:fn+'.zip',data:zip(fn+'.wav',wav24(buf))});
       else{const mp3=await toMp3(buf,p=>{note.textContent=`Gerando o MP3… ${Math.round(p*100)}%`});note.textContent='Quase lá…';await dl.save({filename:fn+'.mp3',data:mp3})}
@@ -1460,7 +1485,142 @@ function zip(name,data){
   return new Blob([lh,nm,data,cd,nm,end]);
 }
 
-go(0);
+/* ================= acesso (login) ================= */
+const SB={url:'https://ktlqhjmwfjhefnwntjbh.supabase.co',key:'sb_publishable_dflwi_m0BJYsvtI7EXpMXw_ZJ4m38CP'};
+const BUY=''; // link de compra da Hotmart (entra quando o produto existir)
+const SITE='https://marcelo-sert.github.io/Trilha-da-mix/';
+const GK='tdm-sessao',GOK='tdm-ok';
+const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+let SES=ls.get(GK),ACC=null;
+async function sb(path,{method='GET',body,auth=true,prefer}={}){
+  const h={apikey:SB.key,'Content-Type':'application/json'};if(auth&&SES)h.Authorization='Bearer '+SES.access_token;if(prefer)h.Prefer=prefer;
+  const r=await fetch(SB.url+path,{method,headers:h,body:body?JSON.stringify(body):undefined});
+  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+  if(!r.ok){const e=new Error((j&&(j.msg||j.message||j.error_description||j.error))||('erro '+r.status));e.status=r.status;e.code=j&&(j.error_code||j.code);throw e}
+  return j;
+}
+function keepSes(j){if(j&&j.access_token){SES={access_token:j.access_token,refresh_token:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,email:j.user&&j.user.email};ls.set(GK,SES)}}
+async function fresh(){if(!SES)return false;if(Date.now()<SES.exp-60000)return true;
+  try{keepSes(await sb('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:SES.refresh_token},auth:false}));return true}
+  catch(e){if(e.status>=400&&e.status<500){SES=null;ls.del(GK)}throw e}}
+async function checkAccess(){ // pergunta ao Supabase se este e-mail tem acesso agora
+  await fresh();if(!SES)return{ok:false};
+  const a=await sb('/rest/v1/rpc/tem_acesso',{method:'POST',body:{}});ACC=a||{ok:false};
+  if(ACC.ok)ls.set(GOK,{email:SES.email,admin:!!ACC.admin,t:Date.now()});else ls.del(GOK);return ACC;
+}
+const ERR=e=>{const m=String(e&&e.message||'').toLowerCase();
+  if(e&&e.status===undefined||m.includes('failed to fetch')||m.includes('network'))return'Sem conexão com a internet. Confira e tente de novo.';
+  if(m.includes('invalid login')||m.includes('invalid_credentials'))return'E-mail ou senha não conferem.';
+  if(m.includes('already')||m.includes('registered'))return'Este e-mail já tem senha. Toque em "Já tenho senha" e entre.';
+  if(m.includes('password')&&(m.includes('6')||m.includes('short')||m.includes('weak')))return'A senha precisa ter pelo menos 8 caracteres.';
+  if(m.includes('rate')||m.includes('too many'))return'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.';
+  if(m.includes('not confirmed'))return'Confirme seu e-mail pelo link que enviamos e depois entre.';
+  return'Não deu certo agora. Tente de novo em instantes.'};
+function gateCss(){if($('#gcss'))return;const s=document.createElement('style');s.id='gcss';s.textContent=`
+#gate{position:fixed;inset:0;z-index:50;overflow:auto;background:var(--bg)}
+#gate .gin{max-width:560px;margin:0 auto;padding:28px 18px 40px}
+#gate .ghead{display:flex;gap:14px;align-items:center}
+#gate .ghead svg{width:74px;height:86px;flex:none}
+#gate h1{font-size:34px;color:var(--brand2)}
+#gate .lead{font-size:18px;font-weight:600;margin:14px 0 4px}
+#gate ul{margin:8px 0 0;padding-left:20px}#gate li{margin:4px 0}
+#gate .gbox{margin-top:20px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 6px 0 var(--line)}
+#gate label{display:block;font-weight:700;font-size:14px;margin-top:10px}
+#gate input{width:100%;font:inherit;font-size:17px;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}
+#gate .gmsg{min-height:22px;margin-top:10px;font-weight:700;color:var(--brand2)}
+#gate .tabs{display:flex;gap:8px}#gate .tabs button{flex:1;background:transparent;border:2px solid var(--line);font-weight:800}
+#gate .tabs button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+#gate .link{background:none;min-height:0;padding:6px 0;text-decoration:underline;font-weight:700;color:var(--soft)}
+.acct{display:flex;gap:8px;align-items:center}.acct button{min-height:36px;padding:4px 12px;background:rgba(255,255,255,.2);color:#fff;font-weight:800;font-size:14px}
+#adm{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);overflow:auto}#adm .gin{max-width:640px;margin:24px auto;background:var(--card);border-radius:22px;padding:18px}
+#adm table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}#adm td,#adm th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:middle}
+#adm input,#adm select{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+#adm .tag{font-size:12px;font-weight:800;border-radius:8px;padding:2px 6px;background:var(--line)}`;document.head.appendChild(s)}
+const PICK=()=>$('#pick').outerHTML.replace('id="pick"','');
+function gateView(mode,msg){
+  gateCss();let g=$('#gate');if(!g){g=document.createElement('div');g.id='gate';document.body.appendChild(g)}
+  const reset=mode==='reset',noacc=mode==='noacc';
+  g.innerHTML=`<div class="gin"><div class="ghead">${PICK()}<div><h1>Trilha da Mix</h1><b>Voz e violão prontos, passo a passo</b></div></div>
+  ${reset||noacc?'':`<p class="lead">O Palheta te guia por cada passo da mix e da master, como num estúdio, direto no celular, no tablet ou no computador.</p>
+  <ul><li>Voz e violão em faixas separadas (até 4 canais), mesa multicanal ou a música já mixada (inclusive vídeo de celular)</li>
+  <li>Limpeza, equalização, compressão, saturação, reverb e delay no padrão de mercado</li>
+  <li>Master pronta para Spotify, Apple Music, YouTube e Reels, em WAV ou MP3</li>
+  <li>O áudio é processado no seu aparelho e não sai dele</li></ul>
+  ${BUY?`<div class="row"><a class="go" style="text-decoration:none;display:inline-block" href="${BUY}" target="_blank" rel="noopener">Quero o meu acesso</a></div>`:''}`}
+  <div class="gbox">${reset?`<h2>Nova senha</h2><p class="sub">Escolha a nova senha da sua conta.</p>
+    <label>Nova senha<input id="gp" type="password" autocomplete="new-password" minlength="8"></label>
+    <div class="row"><button class="go" id="gsave">Salvar e entrar</button></div>`
+  :noacc?`<h2>Acesso não liberado</h2><p class="sub">Você entrou como <b>${esc(SES&&SES.email||'')}</b>, mas este e-mail não tem acesso ativo.</p>
+    <p>Se você acabou de comprar, confira se entrou com o <b>mesmo e-mail da compra</b>. Se pediu reembolso ou a cortesia venceu, o acesso foi encerrado.</p>
+    <div class="row">${BUY?`<a class="go" style="text-decoration:none" href="${BUY}" target="_blank" rel="noopener">Comprar acesso</a>`:''}<button class="ghost" id="gagain">Verificar de novo</button><button class="ghost" id="gout">Entrar com outro e-mail</button></div>`
+  :`<div class="tabs"><button id="t1" aria-pressed="${mode!=='new'}">Já tenho senha</button><button id="t2" aria-pressed="${mode==='new'}">Primeiro acesso</button></div>
+    <p class="sub" style="margin-top:10px">${mode==='new'?'Use o <b>mesmo e-mail da compra</b> e crie sua senha.':'Entre com o e-mail da compra e a sua senha.'}</p>
+    <label>E-mail<input id="ge" type="email" autocomplete="email" inputmode="email" autocapitalize="off"></label>
+    <label>Senha<input id="gp" type="password" autocomplete="${mode==='new'?'new-password':'current-password'}"></label>
+    <div class="row"><button class="go" id="gok">${mode==='new'?'Criar senha e entrar':'Entrar'}</button>${mode==='new'?'':'<button class="link" id="gforgot">Esqueci a senha</button>'}</div>`}
+  <div class="gmsg" id="gmsg" role="status">${msg||''}</div></div>
+  <p class="hint">Dúvidas sobre a compra ou o acesso? Fale com o Marcelo Sert.</p></div>`;
+  const say2=t=>{$('#gmsg').textContent=t},busy=(b,on)=>{if(b){b.disabled=on}};
+  if(reset){$('#gsave').onclick=async e=>{const p=$('#gp').value;if(p.length<8)return say2('A senha precisa ter pelo menos 8 caracteres.');busy(e.target,1);
+      try{await sb('/auth/v1/user',{method:'PUT',body:{password:p}});say2('Senha salva!');await enter()}catch(x){say2(ERR(x))}busy(e.target,0)};return}
+  if(noacc){$('#gagain').onclick=async()=>{say2('Verificando…');try{const a=await checkAccess();a.ok?openApp():say2('Ainda sem acesso para este e-mail.')}catch(x){say2(ERR(x))}};
+    $('#gout').onclick=()=>logout();return}
+  $('#t1').onclick=()=>gateView('login');$('#t2').onclick=()=>gateView('new');
+  const em=()=>$('#ge').value.trim().toLowerCase();
+  $('#gok').onclick=async e=>{const m=em(),p=$('#gp').value;if(!/^\S+@\S+\.\S+$/.test(m))return say2('Confira o e-mail.');if(mode==='new'&&p.length<8)return say2('A senha precisa ter pelo menos 8 caracteres.');if(!p)return say2('Digite a senha.');
+    busy(e.target,1);say2(mode==='new'?'Criando sua conta…':'Entrando…');
+    try{if(mode==='new'){const j=await sb('/auth/v1/signup',{method:'POST',body:{email:m,password:p},auth:false});
+        if(j&&j.access_token)keepSes(j);else if(j&&j.session)keepSes(j.session);else{busy(e.target,0);return say2('Conta criada! Abra o e-mail que enviamos para confirmar e depois entre.')}}
+      else keepSes(await sb('/auth/v1/token?grant_type=password',{method:'POST',body:{email:m,password:p},auth:false}));
+      await enter()}catch(x){say2(ERR(x))}busy(e.target,0)};
+  const f=$('#gforgot');if(f)f.onclick=async()=>{const m=em();if(!/^\S+@\S+\.\S+$/.test(m))return say2('Digite seu e-mail acima e toque de novo em "Esqueci a senha".');
+    say2('Enviando…');try{await sb('/auth/v1/recover?redirect_to='+encodeURIComponent(SITE),{method:'POST',body:{email:m},auth:false});say2('Se este e-mail tiver conta, enviamos um link para criar uma nova senha.')}catch(x){say2(ERR(x))}};
+}
+async function enter(){const a=await checkAccess();if(a.ok)openApp();else gateView('noacc')}
+let started=false;
+function openApp(){const g=$('#gate');if(g)g.remove();acctBar();if(!started){started=true;go(0)}}
+function acctBar(){if(IN_CLAUDE||$('.acct'))return;const w=$('header .wrap'),d=document.createElement('div');d.className='acct';
+  d.innerHTML=`${ACC&&ACC.admin?'<button id="badm">Cortesias</button>':''}<button id="bout">Sair</button>`;w.appendChild(d);
+  $('#bout').onclick=()=>{if(confirm('Sair da sua conta neste aparelho?'))logout()};const b=$('#badm');if(b)b.onclick=admin}
+async function logout(){try{if(SES)await sb('/auth/v1/logout',{method:'POST'})}catch(e){}SES=null;ACC=null;ls.del(GK);ls.del(GOK);const a=$('.acct');if(a)a.remove();gateView('login')}
+async function gateStart(){
+  if(IN_CLAUDE){go(0);started=true;return}
+  const h=new URLSearchParams(location.hash.slice(1));
+  if(h.get('access_token')){keepSes({access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:+h.get('expires_in')||3600});history.replaceState(null,'',location.pathname+location.search);
+    try{const u=await sb('/auth/v1/user');SES.email=u.email;ls.set(GK,SES)}catch(e){}
+    if(h.get('type')==='recovery')return gateView('reset');}
+  if(h.get('error_description')){history.replaceState(null,'',location.pathname);return gateView('login','O link expirou ou já foi usado. Peça um novo em "Esqueci a senha".')}
+  if(!SES)return gateView('login');
+  try{await enter()}catch(e){ // sem internet: vale a última liberação confirmada por até 3 dias
+    const c=ls.get(GOK);if(c&&Date.now()-c.t<3*864e5){ACC={ok:true,admin:c.admin};openApp()}else gateView('login','Sem conexão para confirmar seu acesso. Conecte-se à internet e entre de novo.')}
+}
+async function stillOk(){ // antes de baixar a música: confere de novo
+  if(IN_CLAUDE)return true;
+  try{const a=await checkAccess();if(!a.ok){gateView('noacc');return false}return true}
+  catch(e){const c=ls.get(GOK);return!!(c&&Date.now()-c.t<3*864e5)}
+}
+/* painel de cortesias (só administrador) */
+async function admin(){
+  gateCss();const d=document.createElement('div');d.id='adm';document.body.appendChild(d);
+  const fmt=t=>t?new Date(t).toLocaleDateString('pt-BR'):'sempre';
+  const draw=async(msg)=>{let rows=[];try{rows=await sb('/rest/v1/acessos?select=*&order=criado.desc')||[]}catch(e){msg=ERR(e)}
+    const now=Date.now();
+    d.innerHTML=`<div class="gin"><div class="row" style="justify-content:space-between;margin:0"><h2>Cortesias e clientes</h2><button class="ghost" id="ax">Fechar</button></div>
+    <p class="sub">Libere o acesso para um e-mail. A pessoa entra no site em "Primeiro acesso", com esse e-mail, e cria a própria senha.</p>
+    <div class="row"><input id="ae" type="email" placeholder="email@exemplo.com" autocapitalize="off" style="flex:1 1 220px"><select id="ad"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="0">Para sempre</option></select><button class="go" id="aok">Liberar</button></div>
+    <div class="gmsg" id="amsg" role="status" style="color:var(--brand2);font-weight:700;min-height:22px;margin-top:8px">${msg||''}</div>
+    <table><thead><tr><th>E-mail</th><th>Origem</th><th>Vale até</th><th>Situação</th><th></th></tr></thead><tbody>${rows.map(r=>{const vence=r.expira&&new Date(r.expira).getTime()<now,on=r.status==='ativo'&&!vence;
+      return`<tr><td>${esc(r.email)}</td><td><span class="tag">${esc(r.origem)}</span></td><td>${fmt(r.expira)}</td><td>${on?'✅ ativo':vence?'⏰ venceu':'⛔ bloqueado'}</td><td><button class="ghost" style="min-height:36px;padding:4px 10px" data-tog="${esc(r.email)}" data-on="${on?1:0}">${on?'Bloquear':'Liberar'}</button></td></tr>`}).join('')||'<tr><td colspan="5">Ninguém na lista ainda.</td></tr>'}</tbody></table></div>`;
+    $('#ax').onclick=()=>d.remove();
+    $('#aok').onclick=async()=>{const m=$('#ae').value.trim().toLowerCase(),dias=+$('#ad').value;if(!/^\S+@\S+\.\S+$/.test(m))return $('#amsg').textContent='Confira o e-mail.';
+      try{await sb('/rest/v1/acessos?on_conflict=email',{method:'POST',prefer:'resolution=merge-duplicates',body:{email:m,status:'ativo',origem:'cortesia',expira:dias?new Date(Date.now()+dias*864e5).toISOString():null,atualizado:new Date().toISOString()}});draw(`Liberado: ${m} (${dias?dias+' dias':'para sempre'}).`)}catch(e){$('#amsg').textContent=ERR(e)}};
+    $$('[data-tog]').forEach(b=>b.onclick=async()=>{const m=b.dataset.tog,on=b.dataset.on==='1';
+      try{await sb('/rest/v1/acessos?email=eq.'+encodeURIComponent(m),{method:'PATCH',body:on?{status:'bloqueado',atualizado:new Date().toISOString()}:{status:'ativo',expira:null,atualizado:new Date().toISOString()}});draw(on?`Bloqueado: ${m}.`:`Liberado para sempre: ${m}.`)}catch(e){$('#amsg').textContent=ERR(e)}});
+  };
+  d.innerHTML='<div class="gin"><span class="spin"></span>Carregando…</div>';draw();
+}
+gateStart();
+
 }
 </script>
 </body>
