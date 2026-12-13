@@ -48,7 +48,7 @@ header small{display:block;font-size:14px;opacity:.9}
 </style>
 <header><div class="wrap">
   <div><h1>Trilha da Mix</h1><small>Voz e violão prontos, passo a passo</small></div>
-  <label class="fast"><input type="checkbox" id="fast"> Modo rápido</label>
+  <label class="fast" title="Aplica as sugestões do Palheta sozinho até a Master"><input type="checkbox" id="fast"> Modo rápido</label>
 </div></header>
 <nav class="trail" aria-label="Fases da trilha"><div class="path" id="path"></div></nav>
 
@@ -77,6 +77,9 @@ main{padding:20px 0 40px}
 .hint{font-size:13px;color:var(--soft);margin-top:10px}
 .spin{width:20px;height:20px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:sp .8s linear infinite;display:inline-block;vertical-align:middle;margin-right:6px}
 @keyframes sp{to{transform:rotate(360deg)}}
+#auto{position:fixed;inset:0;z-index:40;background:rgba(43,26,15,.55);display:grid;place-items:center;padding:16px}
+#auto .abox{background:var(--card);border-radius:22px;padding:20px;max-width:460px;width:100%;box-shadow:0 6px 0 var(--line)}
+#auto ul{list-style:none;padding:0;margin:12px 0 0;max-height:46vh;overflow:auto}#auto li{padding:5px 0;color:var(--soft);font-weight:700}#auto li.ok{color:var(--ok)}#auto li.now{color:var(--ink)}
 .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .2s}
 </style>
@@ -179,7 +182,7 @@ canvas.wave{width:100%;height:96px;display:block;border-radius:12px;background:v
 .bar2 b{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
 footer{color:var(--soft);font-size:13px;text-align:center;padding:0 16px 28px}
 </style>
-<footer>Protótipo · versão 26 · o áudio é processado no seu aparelho e não sai dele<br><span id="savest"></span></footer>
+<footer>Trilha da Mix · versão 27 · o áudio é processado no seu aparelho e não sai dele · <button class="link" id="fterms" style="background:none;border:0;min-height:0;padding:0;text-decoration:underline;color:inherit;font:inherit;cursor:pointer">Termos</button><br><span id="savest"></span></footer>
 
 <script>
 {
@@ -896,10 +899,10 @@ function drawPath(){
   $$('.node.done').forEach(b=>b.onclick=()=>back(+b.dataset.i));
   const now=$('#path .now');if(now)now.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
 }
-function go(i){if(i<0||i>=PH.length)return;stop();S.phase=i;S.reached=Math.max(S.reached,i);drawPath();const p=PH[i];p.step?stepView(p.step,p.t,i):p.v();window.scrollTo({top:0,behavior:'smooth'});saveState()}
+function go(i){if(i<0||i>=PH.length)return;stop();if(AUTO.on&&!autoHere(i)&&!(PH[i]&&PH[i].id==='ref'&&fast))autoHide();S.phase=i;S.reached=Math.max(S.reached,i);drawPath();const p=PH[i];p.step?stepView(p.step,p.t,i):p.v();window.scrollTo({top:0,behavior:'smooth'});saveState()}
 function phaseLabel(i){const p=PH[i];return LBL[p.t]||'Mix'}
 async function back(i){
-  if(i===S.phase)return;stop();
+  if(i===S.phase)return;stop();S.manualPi=i;autoHide();
   // cada canal: se a fase escolhida vem depois dele, fica como está; se cai dentro dele, refaz só até ali; se vem antes, volta ao original
   const tracks=['voz','voz2','vio','vio2','full'];let busy=false;
   for(const t of tracks){
@@ -994,7 +997,7 @@ function bindChips(){$$('.ev').forEach(b=>b.onclick=()=>seek(+b.dataset.t))}
 
 /* ================= telas ================= */
 function welcome(){
-  $('#stage').innerHTML=`<div class="kick">Trilha da Mix</div><h2>Bora deixar sua música pronta?</h2><p class="sub">Você sobe cada voz e cada violão em arquivos separados (até 4 canais), ou a música já mixada. Eu analiso, marco os problemas no tempo e te guio por cada passo da mix, como num estúdio. Em cada passo você ouve as opções e decide. No fim, sai com a música no volume das plataformas.</p><div class="row"><button class="go" id="start">Começar a trilha</button></div><p class="hint">Dica: ative o Modo rápido lá em cima se não quiser esperar o mascote falar.</p>`;
+  $('#stage').innerHTML=`<div class="kick">Trilha da Mix</div><h2>Bora deixar sua música pronta?</h2><p class="sub">Você sobe cada voz e cada violão em arquivos separados (até 4 canais), ou a música já mixada. Eu analiso, marco os problemas no tempo e te guio por cada passo da mix, como num estúdio. Em cada passo você ouve as opções e decide. No fim, sai com a música no volume das plataformas.</p><div class="row"><button class="go" id="start">Começar a trilha</button></div><p class="hint">Dica: com o <b>Modo rápido</b> ligado (lá em cima), o Palheta aplica as sugestões dele sozinho até a Master. Depois você pode ajustar qualquer passo.</p>`;
   say(['Olá! Eu sou o <b>Palheta</b> 🎸','Você está prestes a deixar sua música <b>pronta</b>!','Primeiro me conta como ela foi gravada.']);
   $('#start').onclick=()=>go(1);
   dbGet('state').then(st=>{
@@ -1164,7 +1167,8 @@ async function decodeFor(t,f){
 let dbP=null;
 function idb(){if(!dbP)dbP=new Promise((res,rej)=>{try{const r=indexedDB.open('trilha-da-mix',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});return dbP}
 async function dbOp(mode,fn){const d=await idb();return new Promise((res,rej)=>{const tx=d.transaction('p',mode),st=tx.objectStore('p'),q=fn(st);tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)})}
-const dbPut=(k,v)=>dbOp('readwrite',st=>st.put(v,k)),dbGet=k=>dbOp('readonly',st=>st.get(k)),dbClear=()=>dbOp('readwrite',st=>st.clear());
+const dbPut=(k,v)=>dbOp('readwrite',st=>st.put(v,k)),dbGet=k=>dbOp('readonly',st=>st.get(k)),dbWipe=()=>dbOp('readwrite',st=>st.clear());
+const dbClear=async()=>{let lr=null;try{lr=await dbGet('lastref')}catch(e){}await dbWipe();if(lr)await dbPut('lastref',lr)}; // apaga o projeto, mas guarda a última referência
 function saveNote(t){const e=$('#savest');if(e)e.textContent=t}
 function saveFile(k,f){dbPut('file:'+k,f).then(()=>saveNote('Projeto salvo neste aparelho')).catch(()=>saveNote('Não consegui salvar o projeto neste aparelho'))}
 let saveT=0;
@@ -1273,7 +1277,7 @@ function refView(){
    <div class="row"><button class="ghost" id="skip">Pular, sem referência</button></div><p class="hint">Use um arquivo seu. Links do YouTube não funcionam aqui.</p>`;
   say(['Quer usar uma <b>referência</b>? 🎧','Escolha uma música com voz e violão parecida com o que você quer. Pode ser um vídeo também.']);
   const fi=$('#file'),dr=$('#drop');
-  const ld=async f=>{
+  const ld=async(f,auto)=>{
     $('#stage').innerHTML=`<h2>Referência</h2><p class="sub"><span class="spin"></span><span id="st">Abrindo ${esc(f.name)}…</span></p>`;
     say(['Deixa eu ouvir essa referência… 🎧']);
     try{if(f.size>400e6)throw new Error('arquivo muito grande ('+Math.round(f.size/1e6)+' MB)');let ab=await f.arrayBuffer();status('Lendo o áudio…');
@@ -1281,13 +1285,22 @@ function refView(){
       if(raw.duration>120)raw=excerpt(raw,120);
       status('Medindo volume e timbre…');await wait(30);
       const L=await lufs(raw),tg=await tonal(raw),mixTn=await tonal(mixb),fl=blocks(mono(raw),.05).pct(.1);
-      T.ref={name:f.name,short:f.name.replace(/\.[^.]+$/,'').slice(0,40),lufs:L,lufsT:clamp(L,-16,-10),tg,mixTn,noisy:fl>-52,spec:await spec(raw)};raw=null;refView();
-    }catch(e){refView();say(['Não consegui ler o áudio desse arquivo 😕','Tente um MP3 ou M4A, ou um vídeo MP4.']);const h=$('.hint');if(h)h.textContent='Detalhe técnico: '+String(e&&e.message||e).slice(0,160)}
+      T.ref={name:f.name,short:f.name.replace(/\.[^.]+$/,'').slice(0,40),lufs:L,lufsT:clamp(L,-16,-10),tg,mixTn,noisy:fl>-52,spec:await spec(raw)};raw=null;
+      dbPut('lastref',{name:f.name,file:f}).catch(()=>{});if(auto){go(idx('mst'));return}refView();
+    }catch(e){if(auto){T.ref={};go(idx('mst'));return}refView();say(['Não consegui ler o áudio desse arquivo 😕','Tente um MP3 ou M4A, ou um vídeo MP4.']);const h=$('.hint');if(h)h.textContent='Detalhe técnico: '+String(e&&e.message||e).slice(0,160)}
   };
   fi.onchange=()=>fi.files[0]&&ld(fi.files[0]);
   dr.ondragover=e=>{e.preventDefault();dr.classList.add('over')};dr.ondragleave=()=>dr.classList.remove('over');
   dr.ondrop=e=>{e.preventDefault();dr.classList.remove('over');const f=e.dataTransfer.files[0];if(f)ld(f)};
   $('#skip').onclick=()=>{T.ref={};go(idx('mst'))};
+  const autoRef=fast&&S.manualPi!==idx('ref')&&AUTO.on;
+  dbGet('lastref').catch(()=>null).then(lr=>{ // a última referência usada fica guardada no aparelho
+    if(S.phase!==idx('ref'))return;
+    if(autoRef){if(lr&&lr.file){say(['Usando a mesma <b>referência</b> da última vez…']);ld(lr.file,true)}else{T.ref={};go(idx('mst'))}return}
+    if(!lr||!lr.file||T.ref.tg)return;
+    const r=document.createElement('div');r.className='row';r.innerHTML=`<button class="go" id="lastref">Usar a mesma da última vez: ${esc(String(lr.name).replace(/\.[^.]+$/,'').slice(0,40))}</button>`;
+    $('#drop').before(r);$('#lastref').onclick=()=>ld(lr.file);
+  });
 }
 function cards(map,sel,sug){return Object.entries(map).map(([k,s])=>`<button class="sty${sel===k?' on':''}" data-k="${k}" style="background:${s.c}"><h3>${s.t}</h3><span>${s.d}</span>${k===sug?'<em>sugestão do Palheta</em>':''}</button>`).join('')}
 function styleView(){
@@ -1306,10 +1319,25 @@ function typeView(){
   $$('.sty').forEach(b=>b.onclick=()=>{S.gtype=b.dataset.k;$$('.sty').forEach(x=>x.classList.toggle('on',x===b));$('#next').disabled=false});
   $('#next').onclick=()=>go(S.phase+1);
 }
+/* ================= modo rápido (automático) ================= */
+const AUTO={on:false,list:[],done:[]};
+function autoHere(i){const p=PH[i];if(!fast||!p||!p.step||p.t==='mst'||i===S.manualPi)return false;const tr=T[p.t];return!(tr&&tr.choices&&tr.choices[p.step.k])}
+function autoShow(pi){
+  if(!AUTO.on||!AUTO.list.includes(pi)){AUTO.on=true;AUTO.done=[];AUTO.list=[];for(let j=pi;j<PH.length&&(autoHere(j)||j===pi);j++)AUTO.list.push(j)}
+  let o=$('#auto');if(!o){o=document.createElement('div');o.id='auto';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Aplicando as sugestões');document.body.appendChild(o)}
+  const n=AUTO.list.length,d=AUTO.list.filter(j=>AUTO.done.includes(j)).length,lab=j=>{const p=PH[j];return(phaseLabel(j)?phaseLabel(j)+' · ':'')+p.n};
+  o.innerHTML=`<div class="abox"><h2>Modo rápido</h2><p class="sub">O Palheta está aplicando as sugestões dele. <b>Aguarde, não feche o app.</b></p>
+   <div class="bar"><i style="width:${Math.round(d/n*100)}%"></i></div><p class="hint">${d} de ${n} passos</p>
+   <ul>${AUTO.list.map(j=>`<li class="${AUTO.done.includes(j)?'ok':j===pi?'now':''}">${AUTO.done.includes(j)?'✓':j===pi?'<span class="spin"></span>':'•'} ${esc(lab(j))}</li>`).join('')}</ul>
+   <p class="hint">No fim você pode tocar em qualquer passo da trilha para ouvir as outras opções e trocar.</p></div>`;
+  say([`Aplicando: <b>${esc(PH[pi].n)}</b>…`]);
+}
+function autoHide(){AUTO.on=false;AUTO.list=[];AUTO.done=[];const o=$('#auto');if(o)o.remove()}
 let stepToken=0;
 async function stepView(st,t,pi){
   const tr=T[t],tok=++stepToken;S.oc={};S.ab='B';
   if(t==='mix'&&(S.noGuitar||!T.vio.cur)){T.mix.cur=T.voz.cur;go(idx('ref'));return}
+  if(autoHere(pi)&&st.ask&&T[st.ask].hasRev==null)T[st.ask].hasRev=false; // no modo rápido assume gravação seca
   if(st.ask&&T[st.ask].hasRev==null){
     $('#stage').innerHTML=`<div class="kick">${phaseLabel(pi)}</div><h2>Fase ${pi+1} · ${st.n}</h2><p class="sub">${st.what}</p><div class="ask">${NM[st.ask][1]} já tem reverb?</div><div class="row"><button class="go" id="yes">Sim, já tem</button><button class="ghost" id="no">Não, está seco</button><button class="ghost" id="dk">Não sei</button></div>`;
     say([st.intro,`Antes, me diz: <b>${NM[st.ask][0]} já tem reverb?</b>`]);
@@ -1317,6 +1345,12 @@ async function stepView(st,t,pi){
     return;
   }
   if(st.bpm&&!S.bpm)S.bpm=bpmOf((T.vio.base||T.voz.base));
+  if(autoHere(pi)){ // modo rápido: aplica a sugestão do Palheta e segue sozinho
+    autoShow(pi);
+    try{const o=st.opts(),[k]=st.rec();let a=t==='mst'?mixIn():tr.cur;if(st.antes)a=await st.antes();if(tok!==stepToken)return;
+      const r=await st.apply(a,o[k]);if(tok!==stepToken)return;tr.choices=tr.choices||{};tr.choices[st.k]=k;if(t==='mix')T.mix.cur=r;else tr.cur=r;S.oc={};AUTO.done.push(pi);go(pi+1);return}
+    catch(e){autoHide();S.manualPi=pi;stepView(st,t,pi);return}
+  }
   const opts=st.opts(),[rk,why]=st.rec(),sel=(tr.choices&&tr.choices[st.k])||rk;
   $('#stage').innerHTML=`<div class="kick">${phaseLabel(pi)}</div><h2>Fase ${pi+1} · ${st.n}</h2><p class="sub">${st.what}</p>
    <div class="opts">${Object.entries(opts).map(([k,o])=>`<button class="opt" data-k="${k}"><strong>${o.t}</strong><span>${o.d}</span>${k===rk?'<em>sugestão do Palheta</em>':''}</button>`).join('')}</div>
@@ -1337,7 +1371,7 @@ async function stepView(st,t,pi){
   S.abSync=abSync;abSync();
   $$('.ab button').forEach(b=>b.onclick=()=>{S.ab=b.dataset.m;abSync();mix();waveCol=S.ab==='A'?'#9a8270':'#ef6a2a';drawWave()});
   $$('.opt').forEach(b=>b.onclick=()=>choose(st,t,opts,b.dataset.k,tok));
-  $('#ok').onclick=()=>{const r=S.oc[S.sel];if(!r)return;tr.choices=tr.choices||{};tr.choices[st.k]=S.sel;
+  $('#ok').onclick=()=>{const r=S.oc[S.sel];if(!r)return;tr.choices=tr.choices||{};tr.choices[st.k]=S.sel;S.manualPi=null;
     if(t==='mix')T.mix.cur=r;else tr.cur=r;S.oc={};
     go(pi+1)};
   if(st.pans){const lab=v=>v===0?'Centro':v<0?'E '+(-v):'D '+v;
@@ -1378,7 +1412,7 @@ function done(){
    <div class="rep" id="rep"><p><span class="spin"></span>Conferindo a entrega…</p></div>
    <div class="sum">${['voz','voz2','vio','vio2','full'].filter(t=>T[t].choices&&Object.keys(T[t].choices).length&&(!t.startsWith('vio')||!S.noGuitar)).map(t=>`<h3>${LBL[t]}</h3>${sumRows(STEPS[t],T[t])}`).join('')}${S.form!=='master'&&!S.noGuitar?`<h3>Mix</h3>${sumRows([MIXSTEP],T.mix)}`:''}${sumRows([MASTER],T.mst)}</div>
    <div class="row dl" ${dl?'':'hidden'}><span style="font-weight:800">Formato</span><div class="ab" role="group" aria-label="Formato do arquivo" style="margin-top:0"><button data-f="mp3" class="${S.fmt!=='wav'?'on':''}">MP3 320</button><button data-f="wav" class="${S.fmt==='wav'?'on':''}">WAV 24-bit</button></div></div>
-   <div class="row"><button class="go dl" id="save" ${dl?'':'hidden'}>Baixar a música</button>${S.form!=='master'?`<button class="ghost dl" id="savev" ${dl?'':'hidden'}>Baixar só a voz</button>`:''}<button class="ghost" id="redo">Refazer um passo</button></div>
+   <div class="row"><button class="go dl" id="save" ${dl?'':'hidden'}>Baixar a música</button>${S.form!=='master'?`<button class="ghost dl" id="savev" ${dl?'':'hidden'}>Baixar só a voz</button>`:''}<button class="ghost" id="redo">Refazer um passo</button><button class="ghost" id="newmix">Fazer nova mix</button></div>
    <p class="hint" id="dlnote">${dl?'Os arquivos vêm dentro de um .zip, em WAV 24-bit.':'Toque nas fases da trilha lá em cima para voltar e mudar qualquer passo.'}</p>`;
   say(['Fechou! 🎉 Sua música passou por todos os passos.','Dá o play e escuta. Se quiser mudar algo, toque na fase lá em cima.']);
   S.fade=S.fade??0;let out=fin;
@@ -1403,6 +1437,9 @@ function done(){
   $$('[data-fo]').forEach(b=>b.onclick=()=>{S.fade=+b.dataset.fo;saveState();refresh()});
   refresh();
   $('#redo').onclick=()=>back(PH.findIndex(p=>p.step));
+  $('#newmix').onclick=async e=>{const b=e.currentTarget; // confirma na própria tela (janelas de confirmação são bloqueadas em alguns lugares)
+    if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Toque de novo para confirmar';const n=$('#dlnote');if(n)n.textContent='Baixe esta música antes: ao começar uma nova mix, o projeto atual será apagado deste aparelho.';say(['Já baixou sua música? 🎧','Ao começar uma <b>nova mix</b>, este projeto é apagado do aparelho.']);setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Fazer nova mix'}},6000);return}
+    try{await dbClear()}catch(x){}location.reload()};
   const fmtNote=()=>{const n=$('#dlnote');if(n)n.textContent=S.fmt==='wav'&&dl&&dl.own?'WAV 24-bit, direto: a qualidade original do master.':S.fmt==='wav'?'O WAV vem dentro de um .zip: por segurança, o app aqui no Claude só pode entregar WAV assim. Publicado no seu próprio endereço, ele sai direto.':'MP3 em 320 kbps: o melhor MP3 possível, abre em qualquer aparelho.'};
   S.fmt=S.fmt||'mp3';if(dl)fmtNote();
   $$('[data-f]').forEach(b=>b.onclick=()=>{S.fmt=b.dataset.f;$$('[data-f]').forEach(x=>x.classList.toggle('on',x===b));fmtNote()});
@@ -1535,6 +1572,7 @@ function gateCss(){if($('#gcss'))return;const s=document.createElement('style');
 #adm{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);overflow:auto}#adm .gin{max-width:640px;margin:24px auto;background:var(--card);border-radius:22px;padding:18px}
 #adm table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}#adm td,#adm th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:middle}
 #adm input,#adm select{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+#terms{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);overflow:auto}#terms .gin{max-width:640px;margin:24px auto;background:var(--card);border-radius:22px;padding:18px}#terms h3{font-size:19px;margin:16px 0 4px}#terms p{margin:6px 0}
 #adm .tag{font-size:12px;font-weight:800;border-radius:8px;padding:2px 6px;background:var(--line)}`;document.head.appendChild(s)}
 const PICK=()=>$('#pick').outerHTML.replace('id="pick"','');
 function gateView(mode,msg){
@@ -1559,8 +1597,8 @@ function gateView(mode,msg){
     <label>Senha<input id="gp" type="password" autocomplete="${mode==='new'?'new-password':'current-password'}"></label>
     <div class="row"><button class="go" id="gok">${mode==='new'?'Criar senha e entrar':'Entrar'}</button>${mode==='new'?'':'<button class="link" id="gforgot">Esqueci a senha</button>'}</div>`}
   <div class="gmsg" id="gmsg" role="status">${msg||''}</div></div>
-  <p class="hint">Dúvidas sobre a compra ou o acesso? Fale com o Marcelo Sert.</p></div>`;
-  const say2=t=>{$('#gmsg').textContent=t},busy=(b,on)=>{if(b){b.disabled=on}};
+  <p class="hint"><button class="link" id="gterms">Termos de uso e privacidade</button></p></div>`;
+  const say2=t=>{$('#gmsg').textContent=t},busy=(b,on)=>{if(b){b.disabled=on}};$('#gterms').onclick=terms;
   if(reset){$('#gsave').onclick=async e=>{const p=$('#gp').value;if(p.length<8)return say2('A senha precisa ter pelo menos 8 caracteres.');busy(e.target,1);
       try{await sb('/auth/v1/user',{method:'PUT',body:{password:p}});say2('Senha salva!');await enter()}catch(x){say2(ERR(x))}busy(e.target,0)};return}
   if(noacc){$('#gagain').onclick=async()=>{say2('Verificando…');try{const a=await checkAccess();a.ok?openApp():say2('Ainda sem acesso para este e-mail.')}catch(x){say2(ERR(x))}};
@@ -1599,6 +1637,23 @@ async function stillOk(){ // antes de baixar a música: confere de novo
   try{const a=await checkAccess();if(!a.ok){gateView('noacc');return false}return true}
   catch(e){const c=ls.get(GOK);return!!(c&&Date.now()-c.t<3*864e5)}
 }
+/* termos de uso e privacidade */
+const CONTATO='marcelo-luiss@hotmail.com';
+function terms(){
+  gateCss();const d=document.createElement('div');d.id='terms';document.body.appendChild(d);
+  d.innerHTML=`<div class="gin" role="dialog" aria-modal="true" aria-label="Termos de uso e privacidade"><div class="row" style="justify-content:space-between;margin:0"><h2>Termos de uso e privacidade</h2><button class="ghost" id="tx">Fechar</button></div>
+  <p class="hint">Atualizado em 13/12/2026.</p>
+  <h3>1. Quem somos</h3><p>O Trilha da Mix é um aplicativo de Marcelo Sert para mixar e masterizar gravações de voz e violão. Contato para qualquer assunto destes termos: <b>${CONTATO}</b>.</p>
+  <h3>2. O serviço</h3><p>O app sugere e aplica tratamentos de áudio (limpeza, equalização, compressão, efeitos e master). O resultado depende da qualidade da gravação original. O app segue os padrões de volume usados pelas plataformas, mas cada plataforma tem regras próprias e pode mudá-las.</p>
+  <h3>3. Acesso</h3><p>O acesso é pessoal e intransferível, ligado ao e-mail usado na compra. Compartilhar a conta pode levar ao bloqueio. A compra, o pagamento e os reembolsos são feitos pela Hotmart. Você tem o prazo de garantia informado na página de compra, nunca menor que os 7 dias previstos no Código de Defesa do Consumidor. Com o reembolso ou o cancelamento, o acesso é encerrado.</p>
+  <h3>4. Seus áudios</h3><p>Seus áudios e vídeos são processados <b>no seu próprio aparelho</b> e não são enviados para nenhum servidor. O projeto em andamento e a última referência usada ficam guardados só no seu aparelho e podem ser apagados por você ou pelo sistema. Você é responsável por ter os direitos sobre o material que usar. A música de referência serve só para medir timbre e volume: nada dela é copiado para a sua mix.</p>
+  <h3>5. Seus dados pessoais (LGPD)</h3><p>Guardamos apenas o necessário para controlar o acesso: seu e-mail, a situação do acesso (ativo, bloqueado, cortesia ou compra pela Hotmart) e as datas de cadastro e validade. A senha é guardada de forma criptografada pelo serviço de login, e ninguém da equipe consegue vê-la.</p>
+  <p>Usamos estes serviços: <b>Supabase</b>, para login e lista de acessos, com servidores nos Estados Unidos; <b>Hotmart</b>, para pagamento; e <b>GitHub Pages</b>, para hospedar o site. Seus dados não são vendidos nem usados para publicidade, e o app não usa rastreamento nem cookies de propaganda. No seu aparelho ficam guardados a sua sessão de login e os seus projetos.</p>
+  <p>Você pode pedir a qualquer momento para ver, corrigir ou apagar seus dados, escrevendo para <b>${CONTATO}</b>. Apagar os dados encerra o acesso ao app.</p>
+  <h3>6. Mudanças</h3><p>Estes termos podem ser atualizados. A data da última versão aparece no topo.</p>
+  <div class="row"><button class="go" id="tok">Entendi</button></div></div>`;
+  const close=()=>d.remove();$('#tx').onclick=close;$('#tok').onclick=close;
+}
 /* painel de cortesias (só administrador) */
 async function admin(){
   gateCss();const d=document.createElement('div');d.id='adm';document.body.appendChild(d);
@@ -1619,6 +1674,7 @@ async function admin(){
   };
   d.innerHTML='<div class="gin"><span class="spin"></span>Carregando…</div>';draw();
 }
+$('#fterms').onclick=()=>terms();
 gateStart();
 
 }
