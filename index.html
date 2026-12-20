@@ -11,13 +11,30 @@
 <meta name="apple-mobile-web-app-title" content="Trilha da Mix">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>try{var th=localStorage.getItem("tm-theme");if(!th)th=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=th}catch(e){}</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff7ec,#1a130f);--ink:light-dark(#2b1a0f,#f6ead9);--soft:light-dark(#7a6150,#c4ae98);--card:light-dark(#ffffff,#2a201a);--line:light-dark(#efdfc9,#3e3129);--tint:light-dark(#fff4e8,#231a14);--brand:#ef6a2a;--brand2:light-dark(#c94e14,#ff9a5c);--sun:#ffc23d;--ok:#2a9d6f;--wood:#8a5a2b}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f3f1ee;--hdr:#ffffff;--ink:#17181a;--soft:#5c5f64;--card:#ffffff;--cardBg:#ffffff;--line:#e4e0da;--line2:#cfcac2;--tint:#efece8;--well:#efece8;--brand:#ef6a2a;--brand2:#b4470f;--btn:#c94e14;--btnInk:#fff;--btn2:transparent;--sun:#ffc23d;--ok:#1e7f55;--okBg:#e5f4ec;--wood:#8a5a2b;
+ --shadow:0 1px 2px rgba(23,24,26,.05);--keysh:none;--keysh2:none;--inset:none;--segOn:#fff;--segInk:#17181a;--segSh:0 1px 3px rgba(0,0,0,.12);--rad:20px;--keyr:14px;--optOn:#fff;--drop:#fbf3ec;--dropOver:#fde3cf;
+ --screen:transparent;--screenInk:var(--ink);--screenSoft:var(--soft);--screenPad:0;--screenSh:none;--glow:none;--wave:#ef6a2a;--waveOld:#9a958e;--waveDone:#1e7f55;--waveRest:rgba(120,115,108,.3);--mono:"JetBrains Mono",ui-monospace,monospace;--warn:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111214;--hdr:#17191b;--ink:#f2f0ed;--soft:#a9acb1;--card:#1a1c1f;--cardBg:#1a1c1f;--line:#2a2d31;--line2:#3a3e43;--tint:#24272b;--well:#24272b;--brand2:#ff8a52;--btn:#ef6a2a;--btnInk:#141414;--ok:#4cc38a;--okBg:rgba(76,195,138,.14);
+ --shadow:none;--segOn:#3a3e43;--segInk:#f2f0ed;--segSh:none;--optOn:#26221f;--drop:#1f1b18;--dropOver:#2e241d;--wave:#ef6a2a;--waveOld:#6b6f75;--waveDone:#4cc38a;--waveRest:rgba(160,165,170,.25);--warn:#f0b23d}
+:root[data-theme=analog]{color-scheme:dark;--bg:#2e3135;--hdr:linear-gradient(180deg,#3d4146,#33363a);--ink:#ecedef;--soft:#aeb3ba;--card:#3c4045;--cardBg:radial-gradient(circle at 9px 9px,#9aa0a7 0 2px,#2a2d31 2.6px,transparent 3.4px),radial-gradient(circle at calc(100% - 9px) 9px,#9aa0a7 0 2px,#2a2d31 2.6px,transparent 3.4px),radial-gradient(circle at 9px calc(100% - 9px),#9aa0a7 0 2px,#2a2d31 2.6px,transparent 3.4px),radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),#9aa0a7 0 2px,#2a2d31 2.6px,transparent 3.4px),linear-gradient(180deg,#45494f,#383b40);
+ --line:#55595f;--line2:#1e2023;--tint:#2b2e32;--well:#26282c;--brand2:#ff9a5c;--btn:linear-gradient(180deg,#f27a3e,#d9581c);--btnInk:#1a1a1a;--btn2:linear-gradient(180deg,#4a4e54,#3a3d42);--ok:#5ee08b;--okBg:rgba(94,224,139,.12);
+ --shadow:inset 0 1px 0 rgba(255,255,255,.1),0 2px 0 #1c1e21,0 8px 18px rgba(0,0,0,.35);--keysh:inset 0 1px 0 rgba(255,255,255,.18),0 2px 0 #18191b,0 3px 6px rgba(0,0,0,.4);--keysh2:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #18191b,0 3px 6px rgba(0,0,0,.4);--inset:inset 0 2px 4px rgba(0,0,0,.55);
+ --segOn:linear-gradient(180deg,#2e3236,#222427);--segInk:#7fd3ff;--segSh:inset 0 2px 5px rgba(0,0,0,.6);--rad:14px;--keyr:8px;--optOn:#2b3034;--drop:#2a2d31;--dropOver:#34383d;
+ --screen:linear-gradient(180deg,#0b1215,#101a1e);--screenInk:#d8f7e4;--screenSoft:#7e9a8c;--screenPad:14px;--screenSh:inset 0 0 0 1px #000,inset 0 2px 10px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.08);--glow:0 0 10px rgba(127,255,170,.45);
+ --wave:#7fd3ff;--waveOld:#4d6670;--waveDone:#7fd3ff;--waveRest:rgba(127,211,255,.2);--warn:#ffc23d}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ic{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.17em;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;flex:none}
+.ic-ok{color:var(--ok);--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E")}
+.ic-warn{color:var(--warn);--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l10 18H2z'/%3E%3Cpath d='M12 10v5M12 18v.5'/%3E%3C/svg%3E")}
+.ic-no{color:#e2473b;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M6 18L18 6'/%3E%3C/svg%3E")}
+.ic-clock{color:var(--warn);--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E")}
+
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.12;margin:0}
 button{font:inherit;cursor:pointer;border:0;min-height:44px;border-radius:14px;color:inherit}
 button:focus-visible,label:focus-within{outline:3px solid var(--sun);outline-offset:2px}
 .wrap{max-width:780px;margin:0 auto;padding:0 16px}
@@ -27,58 +44,68 @@ button:focus-visible,label:focus-within{outline:3px solid var(--sun);outline-off
 <body>
 
 <style>
-header{background:var(--brand);color:#fff}
+header{background:var(--hdr);color:var(--ink);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
-header h1{font-size:30px}
-header small{display:block;font-size:14px;opacity:.9}
+header h1{font-size:22px;display:flex;align-items:center;gap:8px}header h1 svg{width:26px;height:30px;flex:none}
+header small{display:block;font-size:13px;color:var(--soft)}
 .fast{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;white-space:nowrap}
-.fast input{width:22px;height:22px;accent-color:var(--sun)}
-.trail{background:var(--brand);padding-bottom:22px}
+.fast input{width:22px;height:22px;accent-color:var(--brand);flex:none;margin:0}
+.themes{display:flex;gap:3px;padding:3px;border-radius:12px;background:var(--well);border:1px solid var(--line);box-shadow:var(--inset)}
+.themes button{width:40px;min-height:38px;height:38px;border-radius:var(--keyr);display:grid;place-items:center;background:transparent;color:var(--soft);padding:0}
+.themes button[aria-pressed=true]{background:var(--segOn);color:var(--segInk);box-shadow:var(--segSh)}
+:root[data-theme=analog] .themes button[aria-pressed=false]{box-shadow:var(--keysh2)}
+.themes svg{width:18px;height:18px}
+.hright{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .wrap{flex-wrap:wrap;row-gap:8px}
+@media (max-width:560px){header h1{font-size:20px}header small{font-size:12px}.fast{font-size:13px}.acct button{min-height:32px!important;padding:2px 10px!important;font-size:13px!important}}
+.trail{background:var(--hdr);border-bottom:1px solid var(--line);padding-bottom:22px}
 .path{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 16px 4px;max-width:780px;margin:0 auto;scrollbar-width:none}
 .path::-webkit-scrollbar{display:none}
-.node{flex:0 0 80px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;color:#fff;font-size:12.5px;font-weight:700;text-align:center;background:none;padding:0;border-radius:0;min-height:0;line-height:1.2}
+.node{flex:0 0 80px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;color:var(--soft);font-size:12.5px;font-weight:700;text-align:center;background:none;padding:0;border-radius:0;min-height:0;line-height:1.2}
 .node:nth-child(even){transform:translateY(14px)}
-.node:not(:last-child)::after{content:"";position:absolute;top:24px;left:60px;width:40px;border-top:4px dotted rgba(255,255,255,.55)}
-.node .dot{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.22);font:800 19px "Baloo 2",sans-serif;color:#fff;border:3px solid rgba(255,255,255,.4)}
-.node.done .dot{background:#fff;color:var(--ok);border-color:#fff}
-.node.now .dot{background:var(--sun);color:#3a2205;border-color:#fff;animation:pulse 1.4s ease-in-out infinite}
+.node:not(:last-child)::after{content:"";position:absolute;top:24px;left:60px;width:40px;border-top:3px dotted var(--line2)}
+.node .dot{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--tint);font:800 18px var(--mono);color:var(--soft);border:2px solid var(--line2);box-shadow:var(--keysh2)}
+.node.done .dot{background:var(--okBg);color:var(--ok);border-color:var(--ok)}.node.done{color:var(--ink)}
+.node.now .dot{background:var(--btn);color:var(--btnInk);border-color:var(--brand);animation:pulse 1.4s ease-in-out infinite}.node.now{color:var(--ink)}:root[data-theme=analog] .node.now .dot{box-shadow:0 0 12px rgba(239,106,42,.7)}
 .node.lock{opacity:.55;cursor:default}
 .node.sec .dot{border-style:dashed}
 @keyframes pulse{50%{transform:scale(1.12)}}
 </style>
 <header><div class="wrap">
-  <div><h1>Trilha da Mix</h1><small>Voz e violão prontos, passo a passo</small></div>
-  <label class="fast" title="Aplica as sugestões do Palheta sozinho até a Master"><input type="checkbox" id="fast"> Modo rápido</label>
+  <div><h1><svg viewBox="0 0 34 38" aria-hidden="true"><path d="M17 37C11 31 2 20 2 11 2 5 8 2 17 2s15 3 15 9c0 9-9 20-15 26z" fill="#ef6a2a"/><ellipse cx="12" cy="14" rx="3.2" ry="3.8" fill="#fff"/><ellipse cx="22" cy="14" rx="3.2" ry="3.8" fill="#fff"/><circle cx="12.6" cy="14.8" r="1.7" fill="#17181a"/><circle cx="22.6" cy="14.8" r="1.7" fill="#17181a"/></svg>Trilha da Mix</h1><small>Voz e violão prontos, passo a passo</small></div>
+  <div class="hright"><label class="fast" title="Aplica as sugestões do Palheta sozinho até a Master"><input type="checkbox" id="fast"> Modo rápido</label>
+  <div class="themes" role="group" aria-label="Tema da tela"><button data-th="light" aria-label="Tema claro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button data-th="dark" aria-label="Tema escuro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button><button data-th="analog" aria-label="Tema analógico" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 13l3.5-3.5M12 2v2M4 6l1.4 1.4M20 6l-1.4 1.4"/></svg></button></div></div>
 </div></header>
 <nav class="trail" aria-label="Fases da trilha"><div class="path" id="path"></div></nav>
 
 <style>
 main{padding:20px 0 40px}
-.talk{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:end}
-.pick{width:96px;height:112px;animation:bob 2.6s ease-in-out infinite}
+.talk{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:end}
+.pick{width:64px;height:75px;animation:bob 2.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
 .pick .mouth{transform-origin:50px 74px}
 .pick.speaking .mouth{animation:jaw .22s infinite alternate}
 @keyframes jaw{to{transform:scaleY(.25)}}
-.pick .lid{transform-origin:center 52px;animation:blink 4.5s infinite}
+.pick .lid{transform-origin:center 52px;transform:scaleY(0);animation:blink 4.5s infinite} /* sem animação (Reduzir Movimento), a pálpebra fica aberta */
 @keyframes blink{0%,94%,100%{transform:scaleY(0)}97%{transform:scaleY(1)}}
-.bubble{position:relative;background:var(--card);border:2px solid var(--line);border-radius:20px 20px 20px 6px;padding:14px 16px;font-size:17px;font-weight:600;min-height:64px;box-shadow:0 6px 0 var(--line)}
-.bubble::before{content:"";position:absolute;left:-12px;bottom:14px;border:10px solid transparent;border-right-color:var(--line)}
+.bubble{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:16px;font-weight:500;line-height:1.45;min-height:52px;box-shadow:var(--shadow)}
+
 .bubble b{color:var(--brand2)}
-.card{margin-top:22px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 6px 0 var(--line)}
-.card h2{font-size:28px;margin-bottom:4px}
+.card{margin-top:18px;background:var(--cardBg);border:1px solid var(--line);border-radius:var(--rad);padding:18px;box-shadow:var(--shadow)}
+.card h2{font-size:26px;margin-bottom:6px}
 .card p.sub{margin:0 0 14px;color:var(--soft)}
-.kick{font-size:13px;font-weight:800;color:var(--brand2);margin-bottom:2px}
-.go{background:var(--brand);color:#fff;font-weight:800;font-size:18px;padding:12px 22px;box-shadow:0 4px 0 var(--brand2)}
-.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--brand2)}
+.kick{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brand2);margin-bottom:6px}
+.go{background:var(--btn);color:var(--btnInk);font-weight:800;font-size:17px;padding:12px 22px;border-radius:var(--keyr);box-shadow:var(--keysh)}
+.go:active{transform:translateY(2px)}
 .go:disabled{opacity:.45;cursor:not-allowed}
-.ghost{background:transparent;border:2px solid var(--line);font-weight:700;padding:10px 16px}
+.ghost{background:var(--btn2);border:1.5px solid var(--line2);border-radius:var(--keyr);font-weight:700;padding:10px 16px;box-shadow:var(--keysh2)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .hint{font-size:13px;color:var(--soft);margin-top:10px}
 .spin{width:20px;height:20px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:sp .8s linear infinite;display:inline-block;vertical-align:middle;margin-right:6px}
 @keyframes sp{to{transform:rotate(360deg)}}
-#auto{position:fixed;inset:0;z-index:40;background:rgba(43,26,15,.55);display:grid;place-items:center;padding:16px}
-#auto .abox{background:var(--card);border-radius:22px;padding:20px;max-width:460px;width:100%;box-shadow:0 6px 0 var(--line)}
+#vbox{margin-top:18px;padding:14px;border:2px solid var(--line);border-radius:18px;background:var(--tint)}#vbox h3{margin:0 0 10px}.vhow{display:flex;gap:14px;align-items:center;margin-bottom:6px}.vphone{width:76px;flex:none}.vsteps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:7px;font-size:15px;line-height:1.35}.vsteps li::marker{font-weight:800;color:var(--brand2)}.vrep{margin-top:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px}.vrep h4{margin:0 0 8px;font-size:16px}.vrep ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}.vrep .ok{color:var(--ok);font-weight:800}@media(max-width:420px){.vphone{width:60px}.vhow{gap:10px}.vsteps{font-size:14px}}
+#auto{position:fixed;inset:0;z-index:40;background:rgba(10,11,12,.55);display:grid;place-items:center;padding:16px}
+#auto .abox{background:var(--cardBg);border:1px solid var(--line);border-radius:var(--rad);padding:20px;max-width:460px;width:100%;box-shadow:var(--shadow)}
 #auto ul{list-style:none;padding:0;margin:12px 0 0;max-height:46vh;overflow:auto}#auto li{padding:5px 0;color:var(--soft);font-weight:700}#auto li.ok{color:var(--ok)}#auto li.now{color:var(--ink)}
 .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .2s}
@@ -101,26 +128,26 @@ main{padding:20px 0 40px}
 </main>
 
 <style>
-.drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:3px dashed var(--brand);border-radius:18px;padding:26px 14px;text-align:center;background:light-dark(#fff1e4,#2f2219);cursor:pointer;font-weight:700}
-.drop.over{background:light-dark(#ffe2c7,#3d2a1d)}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:3px dashed var(--brand);border-radius:18px;padding:26px 14px;text-align:center;background:var(--drop);cursor:pointer;font-weight:700}
+.drop.over{background:var(--dropOver)}
 .drop svg{width:44px;height:44px}
 .drop input{position:absolute;opacity:0;width:1px;height:1px}
-canvas.wave{width:100%;height:96px;display:block;border-radius:12px;background:var(--tint);cursor:pointer;touch-action:none}
+canvas.wave{width:100%;height:96px;display:block;border-radius:12px;background:var(--screen),var(--tint);box-shadow:var(--screenSh);cursor:pointer;touch-action:none}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
-.stat{background:var(--tint);border-radius:14px;padding:10px 12px}
-.stat b{display:block;font:800 21px "Baloo 2",sans-serif}
+.stat{background:var(--well);border-radius:var(--keyr);padding:10px 12px;box-shadow:var(--inset)}
+.stat b{display:block;font:700 19px var(--mono)}
 .stat span{font-size:13px;color:var(--soft)}
 .flags{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
 .flags li{background:var(--tint);border-radius:12px;padding:8px 12px;font-size:15px}
 .evs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .ev{background:var(--tint);border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
 .ev i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.play{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;flex:none}
+.play{width:56px;height:56px;border-radius:50%;background:var(--btn);color:var(--btnInk);display:grid;place-items:center;flex:none;box-shadow:var(--keysh)}:root[data-theme=analog] .play{border-radius:10px;background:linear-gradient(180deg,#2e3236,#222427);color:#5ee08b}
 .play svg{width:22px;height:22px}
 .time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--soft)}
 .styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .sty{text-align:left;padding:14px;border-radius:18px;color:#fff;display:flex;flex-direction:column;gap:4px;min-height:110px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
-.sty h3{font-size:26px}
+.sty h3{font-size:22px}
 .sty span{font-size:14px;line-height:1.35}
 .sty em{font-style:normal;font-size:12px;font-weight:800;color:#3a2205;background:var(--sun);border-radius:999px;padding:2px 8px;align-self:flex-start}
 .sty.on{outline:4px solid var(--sun);outline-offset:3px}
@@ -128,17 +155,17 @@ canvas.wave{width:100%;height:96px;display:block;border-radius:12px;background:v
 
 <style>
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.opt{text-align:left;background:var(--tint);border:3px solid transparent;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:3px}
-.opt strong{font:800 20px "Baloo 2",sans-serif}
+.opt{text-align:left;background:var(--tint);border:2px solid var(--line);border-radius:var(--keyr);box-shadow:var(--keysh2);padding:12px;display:flex;flex-direction:column;gap:3px}
+.opt strong{font:800 17px Inter,system-ui,sans-serif}
 .opt span{font-size:14px;line-height:1.35;color:var(--soft)}
 .opt em{font-style:normal;font-size:12px;font-weight:800;color:#3a2205;background:var(--sun);border-radius:999px;padding:2px 8px;align-self:flex-start}
-.opt.on{border-color:var(--brand);background:light-dark(#fff,#33261d)}
+.opt.on{border-color:var(--brand);background:var(--optOn)}
 .abwrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
-.ab{display:inline-flex;background:light-dark(#f3e6d6,#33271f);border-radius:999px;padding:4px}
-.ab button{border-radius:999px;padding:8px 18px;font-weight:800;background:transparent;color:var(--soft)}
-.ab button.on{background:var(--ink);color:var(--bg)}
+.ab{display:inline-flex;gap:3px;background:var(--well);box-shadow:var(--inset);border-radius:12px;padding:4px}
+.ab button{border-radius:var(--keyr);padding:8px 14px;font-weight:700;background:transparent;color:var(--soft);white-space:nowrap}
+.ab button.on{background:var(--segOn);color:var(--segInk);box-shadow:var(--segSh)}
 .playing-now{font-weight:800;font-size:14px;padding:4px 10px;border-radius:8px;background:var(--tint)}
-.meter{font-weight:700;margin:10px 0 0;min-height:24px}
+.meter{font-weight:600;font-size:14px;color:var(--soft);margin:10px 0 0;min-height:24px}
 .learn{margin-top:16px;border-top:2px dashed var(--line);padding-top:6px}
 .learn summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
 .ask{background:var(--tint);border-radius:16px;padding:12px 14px;margin-bottom:12px;font-weight:700}
@@ -155,11 +182,11 @@ canvas.wave{width:100%;height:96px;display:block;border-radius:12px;background:v
 .rep{margin-top:14px}
 .rep h3{font-size:20px}
 .rep .ok{color:var(--ok);font-weight:800;margin-right:6px}
-.rep .warn{color:#d98a0f;font-weight:800;margin-right:6px}
+.rep .warn{color:var(--warn);font-weight:800;margin-right:6px}
 .plats{display:flex;flex-wrap:wrap;gap:8px}
 .plats span{background:var(--tint);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
 .plats .ok{color:var(--ok)}
-.plats .warn{color:#d98a0f}
+.plats .warn{color:var(--warn)}
 .chans{display:grid;gap:8px;margin-top:12px}
 .chan{display:grid;grid-template-columns:44px minmax(0,1fr) 120px;gap:10px;align-items:center;background:var(--tint);border-radius:14px;padding:8px 10px}
 .chan.off{opacity:.55}
@@ -181,8 +208,34 @@ canvas.wave{width:100%;height:96px;display:block;border-radius:12px;background:v
 .bar2 em{position:absolute;top:0;bottom:0;border-radius:4px}
 .bar2 b{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
 footer{color:var(--soft);font-size:13px;text-align:center;padding:0 16px 28px}
+.panel{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--tint)}
+:root[data-theme=light] .panel{background:#faf9f7}
+.panel>h3{font-size:17px;margin-bottom:4px}
+.chk{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--well);box-shadow:var(--inset);cursor:pointer}.chk input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--brand)}.chk b{display:block;font-size:14px}.chk small{display:block;font-size:12px;color:var(--soft)}
+.vol{margin-top:14px;display:grid;gap:10px}
+.scr{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--screen),var(--tint);box-shadow:var(--screenSh);color:var(--screenInk);display:grid;gap:10px}
+:root[data-theme=light] .scr{background:#faf9f7}
+:root[data-theme=analog] .scr{border-color:#000;border-radius:10px}
+.vtop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.vlab{font-size:13px;font-weight:600;color:var(--screenSoft)}.vtop>.vlab{white-space:nowrap}
+.vbig{display:flex;align-items:baseline;gap:6px}.vbig b{font:700 44px/1 var(--mono);letter-spacing:-.03em;text-shadow:var(--glow)}.vbig span{font:700 14px var(--mono);color:var(--screenSoft)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--okBg);color:var(--ok);white-space:nowrap}
+.chip.w{background:rgba(240,178,61,.14);color:var(--warn)}
+.msm{position:relative;height:14px;border-radius:7px;background:var(--well);overflow:hidden}
+.msm i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(239,106,42,.25),#ef6a2a)}
+.msm u{position:absolute;left:50%;width:11.1%;top:0;bottom:0;border-left:2px solid var(--ok);border-right:2px solid var(--ok);background:var(--okBg)}
+.led{display:none;gap:2px;height:16px}.led i{flex:1;border-radius:1.5px;background:#1b2427}
+:root[data-theme=analog] .msm{display:none}:root[data-theme=analog] .led{display:flex}
+.scale{position:relative;height:14px;font-size:10px;color:var(--screenSoft)}.scale span{position:absolute;transform:translateX(-50%)}.scale span:first-child{transform:none}.scale span:last-child{transform:translateX(-100%)}.scale b{color:var(--ok)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{background:var(--well);border-radius:var(--keyr);padding:10px;display:grid;gap:3px;box-shadow:var(--inset)}
+.tile>span{font-size:11px;font-weight:600;color:var(--soft)}.tile b{font:700 16px var(--mono);white-space:nowrap}.tile b small{font-size:10px;color:var(--soft);margin-left:3px}.tile em{font-style:normal;font-size:11px;font-weight:700;color:var(--ok)}.tile em.w{color:var(--warn)}
+.dlist{display:grid;gap:10px;margin-top:8px}.dlist h4{margin:6px 0 0;font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.dl-i{display:flex;gap:12px;align-items:center}.dl-i .ico{width:34px;height:34px;flex:none;border-radius:var(--keyr);display:grid;place-items:center;background:var(--well);color:var(--brand2);box-shadow:var(--keysh2)}
+:root[data-theme=analog] .dl-i .ico{color:#7fd3ff}.dl-i .ico svg{width:17px;height:17px}.dl-i b{display:block;font-size:14px}.dl-i span{font-size:13px;color:var(--soft)}
+@media(max-width:400px){.vbig b{font-size:38px}.tile b{font-size:14px}}
 </style>
-<footer>Trilha da Mix · versão 27 · o áudio é processado no seu aparelho e não sai dele · <button class="link" id="fterms" style="background:none;border:0;min-height:0;padding:0;text-decoration:underline;color:inherit;font:inherit;cursor:pointer">Termos</button><br><span id="savest"></span></footer>
+<footer>Trilha da Mix · versão 30 · o áudio é processado no seu aparelho e não sai dele · <button class="link" id="fterms" style="background:none;border:0;min-height:0;padding:0;text-decoration:underline;color:inherit;font:inherit;cursor:pointer">Termos</button><br><span id="savest"></span></footer>
 
 <script>
 {
@@ -197,6 +250,10 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let fast=false;try{fast=localStorage.getItem('tm-fast')==='1'}catch(e){}
 $('#fast').checked=fast;
 $('#fast').onchange=e=>{fast=e.target.checked;try{localStorage.setItem('tm-fast',fast?'1':'0')}catch(err){}};
+const thSync=()=>{const th=document.documentElement.dataset.theme||'light';$$('[data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===th)));
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=th==='light'?'#ffffff':th==='dark'?'#17191b':'#3d4146';try{drawWave()}catch(e){}};
+$$('[data-th]').forEach(b=>b.onclick=()=>{document.documentElement.dataset.theme=b.dataset.th;try{localStorage.setItem('tm-theme',b.dataset.th)}catch(e){}thSync()});
+setTimeout(thSync,0);
 
 /* ================= dados ================= */
 const STY={
@@ -312,7 +369,7 @@ async function analyze(full,kind){
   m.connect(c.destination);s.start();const r=await c.startRendering();
   const tot=stats(buf).rms,band=i=>{const d=r.getChannelData(i);let t=0;for(let k=0;k<d.length;k+=2)t+=d[k]*d[k];return db(Math.sqrt(t/(d.length/2)))-db(tot)};
   const bl=blocks(full,.05),st=stats(full),L=await lufs(full);
-  return{low:band(0),mud:band(1),pres:band(2),air:band(3),sib:band(4),snr:bl.pct(.9)-bl.pct(.1),floor:bl.pct(.1),peak:db(st.peak),lufs:L,crest:db(st.peak)-L};
+  return{low:band(0),mud:band(1),pres:band(2),air:band(3),sib:band(4),snr:bl.pct(.9)-bl.pct(.1),floor:bl.pct(.1),peak:db(st.peak),lufs:L,crest:db(st.peak)-L,hiss:quietFlat(buf)>.25};
 }
 function regions(dbs,thr,mergeGap){
   const out=[];let s=-1,lastOn=-1e9;
@@ -447,6 +504,41 @@ async function matchEq(buf,rsp,amt,maxDb){
   const r=mk(ch,buf.length,sr);for(let c=0;c<ch;c++)r.getChannelData(c).set(ext.getChannelData(c).subarray(N/2,N/2+buf.length));
   const big=fs.map((f,i)=>[dif[i],f]).filter(([g])=>Math.abs(g)>=1).sort((x,y)=>Math.abs(y[0])-Math.abs(x[0])).slice(0,3);
   r.info='Timbre casado com a referência'+(big.length?': '+big.map(([g,f])=>`${f>=1000?n1(f/1000)+' kHz':Math.round(f)+' Hz'} ${sg(g)} dB`).join(' · '):'');
+  return r;
+}
+
+function f0low(buf){ // nota mais grave que a pessoa canta (para cortar o grave logo abaixo dela)
+  const d0=buf.getChannelData(0),q=Math.max(1,Math.floor(buf.sampleRate/11025)),sr=buf.sampleRate/q,n=Math.floor(d0.length/q),d=new Float32Array(n);
+  for(let i=0;i<n;i++){let s=0;for(let k=0;k<q;k++)s+=d0[i*q+k];d[i]=s/q}
+  const W=768,H=384,tmin=Math.floor(sr/500),tmax=Math.ceil(sr/60),en=[];
+  for(let i=0;i+W+tmax<n;i+=H){let e=0;for(let j=i;j<i+W;j++)e+=d[j]*d[j];en.push([e,i])}
+  if(en.length<30)return 0;const es=en.map(x=>x[0]).sort((a,b)=>a-b),th=es[Math.floor(es.length*.55)];
+  const df=new Float64Array(tmax+1),f0=[];let used=0;
+  for(const [e,i] of en){if(e<th)continue;if(++used>900)break;
+    for(let t=tmin;t<=tmax;t++){let s=0;for(let j=i;j<i+W;j+=2){const x=d[j]-d[j+t];s+=x*x}df[t]=s}
+    let run=0,best=-1;for(let t=1;t<=tmax;t++){if(t<tmin){continue}run+=df[t];const cm=df[t]*(t-tmin+1)/(run||1e-12);if(cm<.15){best=t;while(best+1<=tmax&&df[best+1]<df[best])best++;break}}
+    if(best>0)f0.push(sr/best)}
+  if(f0.length<20)return 0;f0.sort((a,b)=>a-b);return f0[Math.floor(f0.length*.05)];
+}
+async function dynCut(buf,fc,q,maxCut){ // EQ dinâmico: tira o médio-grave só nos momentos em que ele sobra
+  const band=await render(buf,buf.numberOfChannels,c=>series([bq(c,'bandpass',fc,null,q)]));
+  const sr=buf.sampleRate,hop=Math.round(sr*.01),nb=Math.floor(buf.length/hop),ch=buf.numberOfChannels,eb=new Float64Array(nb),ef=new Float64Array(nb);
+  for(let c=0;c<ch;c++){const x=buf.getChannelData(c),y=band.getChannelData(c);for(let b=0;b<nb;b++){let s1=0,s2=0;for(let i=b*hop,e=i+hop;i<e;i++){s1+=y[i]*y[i];s2+=x[i]*x[i]}eb[b]+=s1;ef[b]+=s2}}
+  const lv=Array.from(ef,v=>10*Math.log10(v/hop/ch+1e-20)),ls=lv.slice().sort((a,b)=>a-b),vth=ls[Math.floor(ls.length*.4)];
+  const rel=Array.from(eb,(v,b)=>10*Math.log10((v+1e-20)/(ef[b]+1e-20))),vr=rel.filter((r,b)=>lv[b]>vth).sort((a,b)=>a-b);
+  if(vr.length<50)return{buf,pct:0,max:0};const th=vr[Math.floor(vr.length*.5)]+1.5;
+  const g=new Float64Array(nb);let cur=0,act=0,mx=0;const at=1-Math.exp(-1/1),rl=1-Math.exp(-1/15);
+  for(let b=0;b<nb;b++){const want=lv[b]>vth?-Math.min(maxCut,Math.max(0,rel[b]-th)):0;cur+=(want-cur)*(want<cur?at:rl);g[b]=cur;if(cur<-1)act++;if(-cur>mx)mx=-cur}
+  const o=mk(ch,buf.length,sr);
+  for(let c=0;c<ch;c++){const x=buf.getChannelData(c),y=band.getChannelData(c),z=o.getChannelData(c);
+    for(let i=0;i<buf.length;i++){const p=i/hop-.5,b=Math.max(0,Math.min(nb-1,Math.floor(p))),f=Math.max(0,Math.min(1,p-b)),gd=b+1<nb?g[b]+(g[b+1]-g[b])*f:g[b];z[i]=x[i]+(Math.pow(10,gd/20)-1)*y[i]}}
+  return{buf:o,pct:act/nb*100,max:mx};
+}
+const NAT_EQ=[-3,1,2,-3.5,-7,-11,-16];
+async function voiceEq(t,b,o){ // equalização da voz: alvo do estilo + controle do efeito de proximidade quando ele existe
+  const isV=t.startsWith('voz'),m=await tonal(b),prox=isV&&!!T[t].prox;
+  let r=await autoEq(b,o.tg,.45,3.5,prox?4:2);
+  if(prox){const d=await dynCut(r,210,1,4);const info=r.info;r=d.buf;r.info=info+(d.pct>1?` · efeito de proximidade (voz perto do microfone): tirei até ${n1(d.max)} dB de médio-grave só nas notas que embolam (${Math.round(d.pct)}% do tempo)`:' · efeito de proximidade: corte maior no médio-grave')}
   return r;
 }
 async function autoEq(buf,target,w=.6,L=5,cutLow){
@@ -674,11 +766,11 @@ const mkV=t=>[
   what:'Tira o grave que não é voz, suaviza os "P" e "B" estourados, remove sons soltos entre as frases e o chiado de fundo.',
   intro:'Primeiro passo de toda mix: <b>limpar</b>. Já marquei na forma de onda o que encontrei.',
   learn:'Em estúdio, a limpeza é feita na edição: cortar os ruídos entre as frases, tratar as plosivas (o estouro de ar do P e do B no microfone) e reduzir o chiado constante. A redução de ruído aprende o "som do silêncio" da sua gravação e tira só ele.',
-  opts:()=>({leve:{t:'Leve',d:'Só corta o grave abaixo de 70 Hz.',hp:70},
-        padrao:{t:'Padrão',d:'Corta abaixo de 90 Hz, suaviza plosivas e remove sons soltos.',hp:90,plos:1,solto:1},
-        profunda:{t:'Profunda',d:'Tudo do Padrão + redução do ruído de fundo.',hp:100,plos:1,solto:1,dn:12}}),
+  opts:()=>{const hp=T[t].hpAuto||90,auto=!!T[t].hpAuto;return{leve:{t:'Leve',d:`Só corta o grave abaixo de ${Math.min(70,hp)} Hz.`,hp:Math.min(70,hp)},
+        padrao:{t:'Padrão',d:`Corta abaixo de ${hp} Hz${auto?' (logo abaixo da nota mais grave da sua voz)':''}, suaviza plosivas e remove sons soltos.`,hp,plos:1,solto:1},
+        profunda:{t:'Profunda',d:'Tudo do Padrão + redução do ruído de fundo.',hp:hp+10,plos:1,solto:1,dn:12}}},
   rec:()=>{const a=T[t].an,ev=T[t].ev,s=ev.filter(e=>e.type==='solto').length,p=ev.filter(e=>e.type==='plosiva').length;
-    if(a.floor>-62)return['profunda','Tem <b>chiado de fundo</b> na gravação, então sugiro a <b>Profunda</b>, que remove o ruído.'];
+    if(a.floor>-62&&a.hiss)return['profunda','Tem <b>chiado de fundo</b> na gravação, então sugiro a <b>Profunda</b>, que remove o ruído.'];
     if(s||p)return['padrao',`Encontrei ${[s?s+(s>1?' sons':' som')+' solto'+(s>1?'s':''):'',p?p+' plosiva'+(p>1?'s':''):''].filter(Boolean).join(' e ')}. O <b>Padrão</b> resolve.`];
     return['leve','Sua gravação está limpa: só o corte de grave do <b>Leve</b> já basta.']},
   apply:(b,o)=>cleanup(t,b,o)},
@@ -691,8 +783,8 @@ const mkV=t=>[
       presente:{t:'Presente',d:'Voz na frente: médio-agudo em destaque.',tg:[-4,0,1,-2.5,-5.5,-10,-16]},
       brilhante:{t:'Brilhante',d:'Muito ar e brilho nos agudos.',tg:[-4,0,1,-3.5,-6.5,-9,-13]}}),
   rec:()=>{const b={rock:'presente',sert:'brilhante',mpb:'natural',pag:'quente',gosp:'brilhante'}[S.style];
-    return[b,`Medi o timbre da sua voz faixa por faixa. Cada opção é um <b>alvo</b>: eu calculo quanto subir ou descer em cada faixa para chegar nele. No ${STY[S.style].t}, sugiro o <b>${{presente:'Presente',brilhante:'Brilhante',natural:'Natural',quente:'Quente'}[b]}</b>.`]},
-  apply:(b,o)=>autoEq(b,o.tg,.45,3.5,2)}, {k:'comp',n:'Compressão',
+    return[b,`Medi o timbre da sua voz faixa por faixa. Cada opção é um <b>alvo</b>: eu calculo quanto subir ou descer em cada faixa para chegar nele. No ${STY[S.style].t}, sugiro o <b>${{presente:'Presente',brilhante:'Brilhante',natural:'Natural',quente:'Quente'}[b]}</b>.${T[t].prox?' Percebi <b>efeito de proximidade</b> (voz cantada bem perto do microfone): vou controlar o médio-grave nas notas que embolam.':''}`]},
+  apply:(b,o)=>voiceEq(t,b,o)}, {k:'comp',n:'Compressão',
   what:'Nivela as frases e segura os picos, para a voz ficar firme e constante.',
   intro:'Hora da <b>compressão</b>. Nas opções Média e Forte, antes eu nivelo frase por frase, como um técnico mexendo no fader.',
   learn:'O compressor abaixa o volume quando a voz passa de um limite. O nivelador de frases sobe as frases fracas e abaixa as fortes, devagar, antes do compressor. Assim a voz fica constante sem ficar "esmagada".',
@@ -730,8 +822,10 @@ const mkV=t=>[
     slap:{t:'Slap americano',d:'Eco curto (110 ms) + placa leve. Clássico do country e do sertanejo.',kind:'Placa',rev:1.4,pre:.035,wet:.07,dl:'slap',dlv:.2,fb:0,duck:3},
     placa:{t:'Placa + delay',d:'Placa de 1,9 s + delay de 1/4 no tempo, só nas pausas.',kind:'Placa',rev:1.9,pre:.04,wet:.08,dl:'q',dlv:.16,fb:.25,duck:9},
     templo:{t:'Templo',d:'Reverb grande de 2,6 s + delay de 1/8 pontuada. Louvor e baladas.',kind:'Hall',rev:2.6,pre:.05,wet:.09,dl:'d8',dlv:.14,fb:.3,duck:10}}),
-  rec:()=>T[t].hasRev?['seco','Como seu áudio já tem reverb, sugiro deixar <b>Seco</b> para não embolar.']
-        :(k=>[k,`Para ${STY[S.style].t}, sugiro <b>${{sala:'Sala',slap:'Slap americano',placa:'Placa + delay',templo:'Templo'}[k]}</b>. Confira o andamento (BPM) acima: o delay segue ele.`])({rock:'placa',sert:'slap',mpb:'sala',pag:'sala',gosp:'templo'}[S.style]),
+  rec:()=>{const rm=T[t].room;
+    if(T[t].hasRev)return['seco',rm?'Medi a gravação e sua voz <b>já tem bastante sala</b>. Sugiro <b>Seco</b>: somar outro reverb embola.':'Como seu áudio já tem reverb, sugiro deixar <b>Seco</b> para não embolar.'];
+    if(rm&&rm.cat==='pouca')return['sala','Sua voz <b>já tem um pouco de sala</b>. Sugiro só a <b>Sala</b>, curtinha, para não embolar.'];
+    return(k=>[k,`${rm?'Sua voz veio <b>seca</b>. ':''}Para ${STY[S.style].t}, sugiro <b>${{sala:'Sala',slap:'Slap americano',placa:'Placa + delay',templo:'Templo'}[k]}</b>. Confira o andamento (BPM) acima: o delay segue ele.`])({rock:'placa',sert:'slap',mpb:'sala',pag:'sala',gosp:'templo'}[S.style])},
   apply:(b,o)=>space(b,o)}
 ];
 const GEQ={
@@ -748,7 +842,7 @@ const mkG=t=>[
         padrao:{t:'Padrão',d:'Corta abaixo de 80 Hz e remove sons soltos.',hp:80,solto:1},
         profunda:{t:'Profunda',d:'Tudo do Padrão + redução do ruído de fundo.',hp:90,solto:1,dn:10}}),
   rec:()=>{const a=T[t].an,s=T[t].ev.filter(e=>e.type==='solto').length;
-    if(a.floor>-62)return['profunda','Tem <b>chiado de fundo</b>: sugiro a <b>Profunda</b>.'];
+    if(a.floor>-62&&a.hiss)return['profunda','Tem <b>chiado de fundo</b>: sugiro a <b>Profunda</b>.'];
     if(s)return['padrao',`Encontrei ${s} ${s>1?'sons':'som'} solto${s>1?'s':''} no silêncio. O <b>Padrão</b> resolve.`];
     return['leve','O violão está limpo: o <b>Leve</b> basta.']},
   apply:(b,o)=>cleanup(t,b,o)},
@@ -840,13 +934,14 @@ const mkF=()=>[
   intro:'Agora a <b>ambiência</b>: um pouco de espaço em volta, sem embolar.',
   learn:'Numa música já mixada, o reverb pega tudo junto. Por isso aqui ele é uma sala curta, que recebe só os médios (sem grave e sem agudo, que embolam e chiam), fica bem abaixo da música e fecha nas pausas para não realçar o ruído de fundo. A ideia é você sentir o espaço, não ouvir o efeito.',
   opts:()=>({nenhuma:{t:'Nenhuma',d:'O som como foi gravado.',lvl:0},sutil:{t:'Sala sutil',d:'Só um ar em volta. Quase não se nota, mas se sente.',lvl:-19,rev:.7,pre:.018},media:{t:'Sala média',d:'Espaço mais presente, como uma sala bonita.',lvl:-15,rev:1.05,pre:.024}}),
-  rec:()=>T.full.hasRev?['nenhuma','Como sua gravação <b>já tem o eco da sala</b>, sugiro <b>Nenhuma</b>: somar outra sala embola.']:['sutil','Gravação seca: a <b>Sala sutil</b> dá espaço sem chamar atenção. Ouça a <b>Média</b> se quiser mais.'],
+  rec:()=>{const rm=T.full.room;if(T.full.hasRev||(rm&&rm.cat!=='seca'))return['nenhuma','Sua gravação <b>já tem sala</b>. Sugiro <b>Nenhuma</b>: somar outra embola.'];
+    return['nenhuma',`${rm?'Sua mix está <b>bem seca</b>. ':''}Numa música já mixada eu não somo ambiência por conta própria, porque ela pega a voz e o violão juntos. Se quiser, ouça a <b>Sala sutil</b>.`]},
   apply:(b,o)=>ambFull(b,{...o,t:o.lvl>-17?'Sala média':'Sala sutil'})}
 ];
 const STEPS={voz:mkV('voz'),voz2:mkV('voz2'),vio:mkG('vio'),vio2:mkG('vio2'),full:mkF()};
 const MIXSTEP={k:'enc',n:'Encontro',t:'mix',pans:1,
   what:'Junta todos os canais: o equilíbrio, a posição de cada um e um espaço no violão para a voz.',
-  intro:'O grande momento: o <b>encontro</b> da voz com o violão! 🎉',
+  intro:'O grande momento: o <b>encontro</b> da voz com o violão!',
   learn:'Numa mix, o violão "abre espaço" para a voz: tiro um pouco da região de 3 kHz do violão, que é onde a voz é entendida. Assim a voz fica clara sem precisar ficar alta demais.',
   opts:()=>{const o={};if(T.voz2.cur)o.iguais={t:'Dupla por igual',d:'As duas vozes no mesmo nível, 4 dB acima do violão.',off:4,carve:2.5,v2:0};
     Object.assign(o,{frente:{t:T.voz2.cur?'Voz principal na frente':'Voz na frente',d:T.voz2.cur?'Voz 1 na frente, segunda voz um pouco abaixo.':'Voz 4 dB acima do violão.',off:4,carve:2.5},equil:{t:'Equilibrado',d:'Voz 2 dB acima.',off:2,carve:2},vio:{t:'Violão presente',d:'Voz e violão no mesmo nível.',off:0,carve:1.5}});return o},
@@ -869,7 +964,7 @@ const FORMS={vv:{t:'1 voz + 1 violão',c:'#ef6a2a',d:'O formato clássico de voz
  v2g:{t:'1 voz + 2 violões',c:'#a8742d',d:'Base e solo, ou dois violões de base.',v:1,g:2},
  quatro:{t:'Dupla + 2 violões',c:'#6d3fd6',d:'4 canais: 2 vozes e 2 violões.',v:2,g:2},
  multi:{t:'Arquivo multicanal',c:'#2f7d4f',d:'Vários canais num arquivo só, como gravam as mesas Yamaha e os gravadores multipista.'},
- master:{t:'Só masterizar',c:'#2457c5',d:'A música já está mixada (áudio ou vídeo). Eu analiso e deixo no padrão.'}};
+ master:{t:'Só masterizar',c:'#2457c5',d:'A música já está mixada, em áudio ou no vídeo do celular. Eu analiso, deixo no padrão e, se for vídeo, devolvo o vídeo com o som novo.'}};
 const LBL={voz:'Voz',voz2:'Voz 2',vio:'Violão',vio2:'Violão 2',full:'Mix pronta',mix:'Mix',mst:'Mix'};
 let PH=[];
 function buildPH(){
@@ -976,7 +1071,8 @@ function drawWave(){
   const cv=$('#wave');if(!cv||!pair)return;
   const w=cv.clientWidth,h=cv.clientHeight,r=devicePixelRatio||1;if(!w)return;cv.width=w*r;cv.height=h*r;
   const g=cv.getContext('2d');g.scale(r,r);const bars=Math.floor(w/4),D=dur(),prog=pos()/D;
-  for(let i=0;i<bars;i++){const v=peaks[Math.floor(i/bars*peaks.length)]||0,bh=Math.max(2,v*(h-22));g.fillStyle=i/bars<prog?waveCol:'rgba(160,125,95,.35)';g.fillRect(i*4,(h-bh)/2+6,3,bh)}
+  const cs=getComputedStyle(document.documentElement),cv2=k=>cs.getPropertyValue(k).trim(),wc=waveCol==='#9a8270'?cv2('--waveOld'):waveCol==='#2a9d6f'?cv2('--waveDone'):cv2('--wave'),rest=cv2('--waveRest');
+  for(let i=0;i<bars;i++){const v=peaks[Math.floor(i/bars*peaks.length)]||0,bh=Math.max(2,v*(h-22));g.fillStyle=i/bars<prog?wc:rest;g.fillRect(i*4,(h-bh)/2+6,3,bh)}
   marks.forEach(m=>{const x=m.t/D*w;g.fillStyle=EVC[m.type];g.beginPath();g.moveTo(x-5,0);g.lineTo(x+5,0);g.lineTo(x,8);g.fill();g.fillRect(x-.5,8,1,h-8)});
 }
 function tick(){drawWave();const t=$('#time');if(t&&pair)t.textContent=fmt(pos())+' / '+fmt(dur())}
@@ -998,7 +1094,7 @@ function bindChips(){$$('.ev').forEach(b=>b.onclick=()=>seek(+b.dataset.t))}
 /* ================= telas ================= */
 function welcome(){
   $('#stage').innerHTML=`<div class="kick">Trilha da Mix</div><h2>Bora deixar sua música pronta?</h2><p class="sub">Você sobe cada voz e cada violão em arquivos separados (até 4 canais), ou a música já mixada. Eu analiso, marco os problemas no tempo e te guio por cada passo da mix, como num estúdio. Em cada passo você ouve as opções e decide. No fim, sai com a música no volume das plataformas.</p><div class="row"><button class="go" id="start">Começar a trilha</button></div><p class="hint">Dica: com o <b>Modo rápido</b> ligado (lá em cima), o Palheta aplica as sugestões dele sozinho até a Master. Depois você pode ajustar qualquer passo.</p>`;
-  say(['Olá! Eu sou o <b>Palheta</b> 🎸','Você está prestes a deixar sua música <b>pronta</b>!','Primeiro me conta como ela foi gravada.']);
+  say(['Olá! Eu sou o <b>Palheta</b>','Você está prestes a deixar sua música <b>pronta</b>!','Primeiro me conta como ela foi gravada.']);
   $('#start').onclick=()=>go(1);
   dbGet('state').then(st=>{
     if(!st||!st.form||S.form)return;
@@ -1006,8 +1102,8 @@ function welcome(){
     const box=document.createElement('div');box.className='ask';box.style.marginTop='14px';
     box.innerHTML=`Você tem um projeto salvo neste aparelho: <b>${esc(nome)}</b> (${esc(FORMS[st.form]?FORMS[st.form].t:'')}), de ${quando}.<div class="row"><button class="go" id="cont">Continuar de onde parei</button><button class="ghost" id="novo">Começar do zero</button></div>`;
     $('#stage').appendChild(box);
-    say(['Olá de novo! 🎸','Encontrei um <b>projeto salvo</b>. Quer continuar de onde parou?']);
-    $('#cont').onclick=()=>restore(st).catch(e=>{welcome();say(['Não consegui retomar o projeto 😕','Os arquivos podem ter sido apagados pelo sistema. Comece de novo.'])});
+    say(['Olá de novo!','Encontrei um <b>projeto salvo</b>. Quer continuar de onde parou?']);
+    $('#cont').onclick=()=>restore(st).catch(e=>{welcome();say(['Não consegui retomar o projeto','Os arquivos podem ter sido apagados pelo sistema. Comece de novo.'])});
     $('#novo').onclick=()=>{dbClear().catch(()=>{});box.remove();saveNote('');say(['Projeto apagado. Bora começar do zero!'])};
   }).catch(()=>{});
 }
@@ -1042,9 +1138,9 @@ function upload(t){
   $('#stage').innerHTML=`<div class="kick">${LBL[t]}</div><h2>Fase ${ph} · ${NM[t][1]}</h2><p class="sub">${hint}</p>
    <label class="drop" id="drop"><svg viewBox="0 0 48 48" fill="none" stroke="var(--brand)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 32V8M14 18l10-10 10 10M8 32v8h32v-8"/></svg>Toque para escolher o arquivo d${NM[t][0]}<span style="font-weight:600;color:var(--soft);font-size:14px">ou arraste até aqui</span><input type="file" id="file" accept="${t==='full'?'audio/*,video/*,.wav,.mp3,.m4a,.mp4,.mov':'audio/*,.wav,.mp3,.m4a,.aac,.aif,.aiff'}"></label>
    ${t==='voz'?'<p class="hint">Melhor resultado: a voz crua, sem efeitos. Se já vier tratada, eu percebo e pego leve.</p>':t==='vio'&&S.form==='vv'?'<div class="row"><button class="ghost" id="skip">Não tenho violão: ir para o master só com a voz</button></div>':''}`;
-  say(t==='voz'?['Agora é com você! Toque no quadrado laranja 👇','No iPhone ou iPad, escolha <b>Arquivos</b> e procure a gravação da sua voz.']
-    :t==='full'?['Toque no quadrado laranja e escolha sua <b>música já mixada</b> 👇','Pode ser áudio ou vídeo.']
-    :[`Agora é a vez d${NM[t][0]} 🎸`,'Importante: exporte do mesmo projeto, para todos os canais começarem juntos.']);
+  say(t==='voz'?['Agora é com você! Toque no quadrado laranja','No iPhone ou iPad, escolha <b>Arquivos</b> e procure a gravação da sua voz.']
+    :t==='full'?['Toque no quadrado laranja e escolha sua <b>música já mixada</b>','Pode ser áudio ou vídeo.']
+    :[`Agora é a vez d${NM[t][0]}`,'Importante: exporte do mesmo projeto, para todos os canais começarem juntos.']);
   const fi=$('#file'),dr=$('#drop');
   fi.onchange=()=>fi.files[0]&&load(t,fi.files[0]);
   dr.ondragover=e=>{e.preventDefault();dr.classList.add('over')};dr.ondragleave=()=>dr.classList.remove('over');
@@ -1052,6 +1148,373 @@ function upload(t){
   const sk=$('#skip');if(sk)sk.onclick=()=>{S.noGuitar=true;T.mix.cur=T.voz.cur;go(idx('ref'))};
 }
 function status(t){const e=$('#st');if(e)e.textContent=t}
+/* ==== mp4 ==== */
+/* Leitura e gravação de MP4/MOV, feitas aqui mesmo (sem biblioteca de fora).
+   Ideia: a imagem do vídeo é copiada do jeito que veio (sem recodificar) e só a faixa de som é trocada. */
+const MP4C=new Set(['moov','trak','mdia','minf','stbl','edts','dinf','udta']);
+const u32=(v,o)=>v.getUint32(o),u64=(v,o)=>v.getUint32(o)*4294967296+v.getUint32(o+4);
+const fourcc=(v,o)=>String.fromCharCode(v.getUint8(o),v.getUint8(o+1),v.getUint8(o+2),v.getUint8(o+3));
+async function mp4Bytes(file,a,b){return new Uint8Array(await file.slice(a,b).arrayBuffer())}
+function mp4Tree(u8,start,end){ // caixas (boxes) de um trecho já lido
+  const v=new DataView(u8.buffer,u8.byteOffset,u8.byteLength),out=[];let o=start;
+  while(o+8<=end){let sz=u32(v,o),h=8;const t=fourcc(v,o+4);if(sz===1){sz=u64(v,o+8);h=16}else if(sz===0)sz=end-o;
+    if(sz<h||o+sz>end)break;
+    const box={type:t,start:o,size:sz,hdr:h};
+    if(MP4C.has(t))box.kids=mp4Tree(u8,o+h,o+sz);else box.data=u8.subarray(o+h,o+sz);
+    out.push(box);o+=sz}
+  return out;
+}
+const mp4Find=(kids,t)=>kids&&kids.find(b=>b.type===t);
+const mp4Path=(box,...ts)=>{let b=box;for(const t of ts){b=mp4Find(b&&b.kids,t);if(!b)return null}return b};
+async function mp4Open(file){ // acha a caixa moov (pode estar no começo ou no fim do arquivo)
+  let o=0,moov=null,mdat=0;const n=file.size;
+  while(o+8<=n){const h=await mp4Bytes(file,o,o+16),v=new DataView(h.buffer);let sz=u32(v,0);const t=fourcc(v,4);
+    if(sz===1)sz=u64(v,8);else if(sz===0)sz=n-o;if(sz<8)break;
+    if(t==='moov'){if(sz>64*1048576)throw new Error('moov grande demais');const u=await mp4Bytes(file,o,o+sz);moov=mp4Tree(u,0,u.length)[0]}
+    if(t==='mdat')mdat++;o+=sz}
+  if(!moov)throw new Error('sem moov');
+  const mv=new DataView(mp4Find(moov.kids,'mvhd').data.buffer,mp4Find(moov.kids,'mvhd').data.byteOffset),mver=mv.getUint8(0);
+  const movTs=mver?u32(mv,20):u32(mv,12),movDur=mver?u64(mv,24):u32(mv,16);
+  const tracks=moov.kids.filter(b=>b.type==='trak').map(tk=>mp4Track(tk));
+  return{file,moov,movTs,movDur,dur:movDur/movTs,tracks,video:tracks.find(t=>t.kind==='vide'),audio:tracks.find(t=>t.kind==='soun')};
+}
+function mp4Track(trak){
+  const D=b=>new DataView(b.data.buffer,b.data.byteOffset,b.data.byteLength);
+  const hd=mp4Path(trak,'mdia','hdlr'),kind=hd?fourcc(D(hd),8):'';
+  const md=D(mp4Path(trak,'mdia','mdhd')),mver=md.getUint8(0),ts=mver?u32(md,20):u32(md,12);
+  const stbl=mp4Path(trak,'mdia','minf','stbl'),g=t=>mp4Find(stbl.kids,t);
+  const stsd=g('stsd'),sd=D(stsd),codec=fourcc(sd,12);
+  const stsc=[],sc=D(g('stsc'));for(let i=0,n=u32(sc,4);i<n;i++)stsc.push([u32(sc,8+i*12),u32(sc,12+i*12)]);
+  const sz=D(g('stsz')),fix=u32(sz,4),cnt=u32(sz,8),sizes=new Array(cnt);for(let i=0;i<cnt;i++)sizes[i]=fix||u32(sz,12+i*4);
+  let offs=[];const co=g('stco')||g('co64'),cv=D(co),nc=u32(cv,4);for(let i=0;i<nc;i++)offs.push(co.type==='co64'?u64(cv,8+i*8):u32(cv,8+i*4));
+  const chunks=[];let s=0; // [offset no arquivo, tamanho, nº de amostras]
+  for(let c=0;c<nc;c++){let per=0;for(let k=stsc.length-1;k>=0;k--)if(stsc[k][0]<=c+1){per=stsc[k][1];break}
+    let bytes=0;for(let j=0;j<per&&s+j<cnt;j++)bytes+=sizes[s+j];chunks.push([offs[c],bytes,per]);s+=per}
+  const el=mp4Path(trak,'edts','elst'),elst=[];
+  if(el){const v=D(el),ver=v.getUint8(0),n=u32(v,4);for(let i=0,p=8;i<n;i++){const sd2=ver?u64(v,p):u32(v,p),mt=ver?Number(v.getBigInt64(p+8)):v.getInt32(p+4);elst.push([sd2,mt]);p+=ver?20:12}}
+  let sr=0,ch=0;if(kind==='soun'){ch=sd.getUint16(32);sr=sd.getUint32(40)>>>16} // entrada de som: taxa e canais
+  return{trak,kind,ts,codec,sizes,chunks,elst,sr,ch,stbl};
+}
+/* ---- escrita ---- */
+function mp4Box(type,...parts){let n=8;for(const p of parts)n+=p.length;const o=new Uint8Array(n),v=new DataView(o.buffer);v.setUint32(0,n);for(let i=0;i<4;i++)o[4+i]=type.charCodeAt(i);let p=8;for(const x of parts){o.set(x,p);p+=x.length}return o}
+function mp4Num(bytes,...vals){ // bytes: lista de larguras (1,2,4,8)
+  const n=bytes.reduce((a,b)=>a+b,0),o=new Uint8Array(n),v=new DataView(o.buffer);let p=0;
+  bytes.forEach((w,i)=>{const x=vals[i];if(w===1)v.setUint8(p,x);else if(w===2)v.setUint16(p,x);else if(w===4)v.setUint32(p,x>>>0);else{v.setUint32(p,Math.floor(x/4294967296));v.setUint32(p+4,x>>>0)}p+=w});return o}
+function mp4Ser(box){ // volta uma caixa lida (com ou sem filhos trocados) para bytes
+  if(box.bytes)return box.bytes;
+  if(box.kids)return mp4Box(box.type,...box.kids.map(mp4Ser));
+  return mp4Box(box.type,box.data);
+}
+function mp4Table(type,entries,w){ // stco/co64/stsz/stts/stsc simples
+  return mp4Box(type,mp4Num([4,4],0,entries.length),...entries.map(e=>mp4Num(w,...e)));
+}
+function mp4ChunkOffsets(n,offs,force){const big=force||offs.some(x=>x>4294967295);return big?mp4Table('co64',offs.map(x=>[x]),[8]):mp4Table('stco',offs.map(x=>[x]),[4])}
+function mp4AudioTrak(a,movTs,id){ // a: {sr,ch,codec:'aac'|'sowt',sizes,durPer (amostras por pacote),priming,frames,asc}
+  const mediaDur=a.frames+(a.priming||0),movDur=Math.round(a.frames/a.sr*movTs);
+  const mat=[0x10000,0,0,0,0x10000,0,0,0,0x40000000];
+  const tkhd=mp4Box('tkhd',mp4Num([1,1,2],0,0,7),mp4Num([4,4,4,4,4],0,0,id,0,movDur),new Uint8Array(8),mp4Num([2,2,2,2],0,0,0x0100,0),...mat.map(m=>mp4Num([4],m)),mp4Num([4,4],0,0));
+  const elst=mp4Box('edts',mp4Box('elst',mp4Num([4,4],0,1),mp4Num([4,4,2,2],movDur,a.priming||0,1,0)));
+  const mdhd=mp4Box('mdhd',mp4Num([4,4,4,4,4,2,2],0,0,0,a.sr,mediaDur,0x55c4,0));
+  const hdlr=mp4Box('hdlr',mp4Num([4,4],0,0),new TextEncoder().encode('soun'),new Uint8Array(12),new TextEncoder().encode('SoundHandler\0'));
+  const dinf=mp4Box('dinf',mp4Box('dref',mp4Num([4,4],0,1),mp4Box('url ',mp4Num([4],1))));
+  let entry;
+  const base=[mp4Num([4,2,2],0,0,1),mp4Num([2,2,4,2,2,2,2,4],0,0,0,a.ch,16,0,0,a.sr*65536>>>0)];
+  if(a.codec==='aac'){
+    const desc=(tag,body)=>{const l=body.length;return new Uint8Array([tag,0x80|(l>>21&127),0x80|(l>>14&127),0x80|(l>>7&127),l&127,...body])};
+    const dsi=desc(5,a.asc),dcd=desc(4,[0x40,0x15,0,0x18,0,...mp4Num([4,4],a.br||256000,a.br||256000),...dsi]),sl=desc(6,[2]);
+    const es=desc(3,[0,0,0,...dcd,...sl]);
+    entry=mp4Box('mp4a',...base,mp4Box('esds',mp4Num([4],0),es));
+  }else entry=mp4Box('sowt',...base);
+  const stsd=mp4Box('stsd',mp4Num([4,4],0,1),entry);
+  const stts=a.codec==='aac'?mp4Table('stts',[[a.sizes.length,1024]],[4,4]):mp4Table('stts',[[a.frames,1]],[4,4]);
+  const per=a.perChunk,nch=a.chunkCount;
+  const stsc=mp4Table('stsc',nch===1?[[1,a.lastPer||per,1]]:a.lastPer&&a.lastPer!==per?[[1,per,1],[nch,a.lastPer,1]]:[[1,per,1]],[4,4,4]);
+  const stsz=a.codec==='aac'?mp4Box('stsz',mp4Num([4,4,4],0,0,a.sizes.length),...a.sizes.map(s=>mp4Num([4],s))):mp4Box('stsz',mp4Num([4,4,4],0,a.ch*2,a.frames));
+  const stbl=mp4Box('stbl',stsd,stts,stsc,stsz,mp4ChunkOffsets(nch,a.offs,a.big));
+  const minf=mp4Box('minf',mp4Box('smhd',mp4Num([4,2,2],0,0,0)),dinf,stbl);
+  return mp4Box('trak',tkhd,elst,mp4Box('mdia',mdhd,hdlr,minf));
+}
+function mp4VideoTrak(vt,id,offs,big){ // copia a faixa de imagem, trocando só a tabela de posições e o número da faixa
+  const clone=b=>b.kids?{type:b.type,kids:b.kids.map(clone)}:{type:b.type,data:b.data};
+  const t=clone(vt.trak);
+  const tk=mp4Find(t.kids,'tkhd'),d=new Uint8Array(tk.data),v=new DataView(d.buffer);v.setUint32(v.getUint8(0)?20:12,id);tk.data=d;
+  t.kids=t.kids.filter(b=>['tkhd','edts','mdia'].includes(b.type));
+  const stbl=mp4Path(t,'mdia','minf','stbl');
+  stbl.kids=stbl.kids.filter(b=>b.type!=='stco'&&b.type!=='co64');stbl.kids.push({type:'_',bytes:mp4ChunkOffsets(offs.length,offs,big)});
+  return mp4Ser(t);
+}
+function mp4Write(src,audio){ // devolve um Blob com a imagem original e o som novo
+  const vt=src.video,isMov=audio.codec!=='aac';
+  const ftyp=isMov?mp4Box('ftyp',new TextEncoder().encode('qt  '),mp4Num([4],0x200),new TextEncoder().encode('qt  ')):mp4Box('ftyp',new TextEncoder().encode('isom'),mp4Num([4],0x200),new TextEncoder().encode('isommp42'));
+  const vBytes=vt.chunks.reduce((s,c)=>s+c[1],0),aBytes=audio.data.reduce((s,c)=>s+c.length,0),payload=vBytes+aBytes,bigMdat=payload+16>4294967295;
+  const mvOld=mp4Find(src.moov.kids,'mvhd'),movTs=src.movTs;
+  const vDur=src.movDur,aDur=Math.round(audio.frames/audio.sr*movTs),movDur=Math.max(vDur,aDur);
+  const build=(vOffs,aOffs)=>{
+    const mv=new Uint8Array(mvOld.data),dv=new DataView(mv.buffer),ver=mv[0];
+    if(ver){dv.setUint32(24,Math.floor(movDur/4294967296));dv.setUint32(28,movDur>>>0)}else dv.setUint32(16,movDur);
+    dv.setUint32(mv.length-4,3);
+    return mp4Box('moov',mp4Box('mvhd',mv),mp4VideoTrak(vt,1,vOffs,big),mp4AudioTrak({...audio,offs:aOffs,big},movTs,2));
+  };
+  const big=payload>4000000000,zero=n=>new Array(n).fill(0);
+  let moov=build(zero(vt.chunks.length),zero(audio.data.length));
+  const hdr=bigMdat?16:8,base=ftyp.length+moov.length+hdr;
+  const vOffs=[],aOffs=[];let p=base;for(const c of vt.chunks){vOffs.push(p);p+=c[1]}for(const c of audio.data){aOffs.push(p);p+=c.length}
+  const moov2=build(vOffs,aOffs);if(moov2.length!==moov.length)throw new Error('moov mudou de tamanho');
+  const mh=bigMdat?mp4Num([4,4,8],1,0x6d646174,payload+16):mp4Num([4,4],payload+8,0x6d646174);
+  const parts=[ftyp,moov2,mh];
+  // junta trechos vizinhos do arquivo original para não criar milhares de pedaços
+  let cur=null;for(const c of vt.chunks){if(cur&&cur[1]===c[0])cur[1]+=c[1];else{if(cur)parts.push(src.file.slice(cur[0],cur[1]));cur=[c[0],c[0]+c[1]]}}if(cur)parts.push(src.file.slice(cur[0],cur[1]));
+  for(const c of audio.data)parts.push(c);
+  return new Blob(parts,{type:isMov?'video/quicktime':'video/mp4'});
+}
+async function mp4AudioOnly(src){ // só a faixa de som, num M4A pequeno, para o navegador decodificar sem carregar o vídeo inteiro
+  const at=src.audio;if(!at)return null;
+  const clone=b=>b.kids?{type:b.type,kids:b.kids.map(clone)}:{type:b.type,data:b.data};
+  const parts=[];for(const c of at.chunks)parts.push(await mp4Bytes(src.file,c[0],c[0]+c[1]));
+  const ftyp=mp4Box('ftyp',new TextEncoder().encode('M4A '),mp4Num([4],0),new TextEncoder().encode('M4A isommp42'));
+  const build=offs=>{const t=clone(at.trak);t.kids=t.kids.filter(b=>['tkhd','edts','mdia'].includes(b.type));const st=mp4Path(t,'mdia','minf','stbl');st.kids=st.kids.filter(b=>b.type!=='stco'&&b.type!=='co64');st.kids.push({type:'_',bytes:mp4ChunkOffsets(offs.length,offs)});
+    return mp4Box('moov',mp4Box('mvhd',mp4Find(src.moov.kids,'mvhd').data),mp4Ser(t))};
+  const m1=build(new Array(parts.length).fill(0)),base=ftyp.length+m1.length+8;let p=base;const offs=parts.map(x=>{const o=p;p+=x.length;return o});
+  const tot=parts.reduce((s,x)=>s+x.length,0);
+  return new Blob([ftyp,build(offs),mp4Num([4,4],tot+8,0x6d646174),...parts],{type:'audio/mp4'});
+}
+function mp4GuideStart(src){ // se o som começa depois da imagem (edição vazia), em segundos
+  const e=src.audio&&src.audio.elst;if(!e||!e.length)return 0;let s=0;for(const [d,mt] of e){if(mt===-1)s+=d;else break}return s/src.movTs;
+}
+/* ==== fim mp4 ==== */
+/* ================= vídeo: devolver o som tratado para o vídeo ================= */
+const isVideoFile=f=>!!f&&(/^video\//.test(f.type||'')||/\.(mp4|mov|m4v)$/i.test(f.name||''));
+const VLIM={dur:360,size:4e9,mobile:1.5e9}; // até 6 minutos; arquivos enormes só no computador
+const isMobile=()=>/iPhone|iPad|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform||''));
+async function videoAudio(f,anyLen){ // tira só o som do vídeo (sem carregar a imagem na memória)
+  const src=await mp4Open(f);
+  if(!src.video&&!anyLen)throw Object.assign(new Error('sem imagem'),{friendly:'Esse arquivo não tem imagem de vídeo.'});
+  if(!anyLen&&src.dur>VLIM.dur+1)throw Object.assign(new Error('longo'),{friendly:`Esse vídeo tem ${fmt(src.dur)}. O limite é de 6 minutos: corte o vídeo só na música e tente de novo.`});
+  if(!src.audio)throw Object.assign(new Error('sem som'),{friendly:'Esse vídeo não tem som gravado.'});
+  const m4a=await mp4AudioOnly(src),ab=await m4a.arrayBuffer();
+  let dec;try{dec=new OAC(2,1,src.audio.sr||48000)}catch(e){dec=ac()}
+  const raw=await new Promise((res,rej)=>{const p=dec.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej)});
+  return{src,raw,start:mp4GuideStart(src)};
+}
+function quietFlat(buf){ // nos trechos mais baixos: chiado/rua soa "plano" (todas as frequências iguais); vazamento de instrumento tem notas
+  const d=(buf.numberOfChannels>1?mono(buf):buf).getChannelData(0),sr=buf.sampleRate,N=2048,nb=Math.floor(d.length/N);if(nb<20)return 0;
+  const rm=[];for(let i=0;i<nb;i++){let e=0;for(let j=i*N;j<(i+1)*N;j+=2)e+=d[j]*d[j];rm.push([10*Math.log10(e/(N/2)+1e-20),i])}
+  rm.sort((a,b)=>a[0]-b[0]);const q=rm.filter(x=>x[0]>-80).slice(0,Math.min(400,Math.max(10,Math.floor(nb/7))));if(q.length<8)return 0;
+  const fft=makeFFT(N),re=new Float64Array(N),im=new Float64Array(N),a=Math.round(1000/sr*N),b=Math.round(8000/sr*N),fl=[];
+  for(const [,i] of q){for(let j=0;j<N;j++){re[j]=d[i*N+j]*(.5-.5*Math.cos(2*Math.PI*j/N));im[j]=0}fft(re,im,false);
+    let lg=0,ar=0;for(let k=a;k<b;k++){const P=re[k]*re[k]+im[k]*im[k]+1e-24;lg+=Math.log(P);ar+=P}fl.push(Math.exp(lg/(b-a))/(ar/(b-a)))}
+  fl.sort((x,y)=>x-y);return fl[Math.floor(fl.length/2)];
+}
+function noiseDominant(buf){ // ruído de rua/vento: nos agudos o som quase não varia (música sobe e desce o tempo todo)
+  const d=mono(buf).getChannelData(0),sr=buf.sampleRate,N=2048,fft=makeFFT(N),w=new Float64Array(N);for(let i=0;i<N;i++)w[i]=.5-.5*Math.cos(2*Math.PI*i/N);
+  const bands=[[2000,4000],[4000,8000]].map(([a,b])=>[Math.round(a/sr*N),Math.round(b/sr*N)]),E=[[],[]],step=Math.max(N,Math.floor(d.length/1500));
+  const re=new Float64Array(N),im=new Float64Array(N);
+  for(let i=0;i+N<=d.length;i+=step){let e=0;for(let j=0;j<N;j+=4)e+=d[i+j]*d[i+j];if(e/(N/4)<1e-8)continue;
+    for(let j=0;j<N;j++){re[j]=d[i+j]*w[j];im[j]=0}fft(re,im,false);
+    bands.forEach(([a,b],k)=>{let s=0;for(let q=a;q<b;q++)s+=re[q]*re[q]+im[q]*im[q];E[k].push(10*Math.log10(s/(b-a)+1e-20))})}
+  if(E[0].length<20)return false;
+  const pc=(x,p)=>{const y=[...x].sort((a,b)=>a-b);return y[Math.floor(p*(y.length-1))]};
+  const sp=E.map(x=>pc(x,.5)-pc(x,.1));return(sp[0]+sp[1])/2<6;
+}
+function phat(a,b,maxLag,beta=.8){ // correlação com "branqueamento": acha o encaixe mesmo com microfones de timbres diferentes
+  const len=a.length+b.length;let N=1;while(N<len)N<<=1;
+  const fft=makeFFT(N),ar=new Float64Array(N),ai=new Float64Array(N),br=new Float64Array(N),bi=new Float64Array(N);
+  ar.set(a);br.set(b);fft(ar,ai,false);fft(br,bi,false);
+  for(let k=0;k<N;k++){const r=ar[k]*br[k]+ai[k]*bi[k],i=ai[k]*br[k]-ar[k]*bi[k],m=Math.pow(Math.hypot(r,i)+1e-12,beta);ar[k]=r/m;ai[k]=i/m}
+  fft(ar,ai,true);
+  let best=-1e9,bl=0;for(let l=-maxLag;l<=maxLag;l++){const v=ar[(l+N)%N];if(v>best){best=v;bl=l}}
+  let second=-1e9;const ex=Math.max(3,Math.round(maxLag*.002));for(let l=-maxLag;l<=maxLag;l++){if(Math.abs(l-bl)<=ex)continue;const v=ar[(l+N)%N];if(v>second)second=v}
+  return{lag:bl,conf:best/(Math.max(second,1e-9))}; // lag: quanto b aparece depois em a
+}
+function bandMono(buf,rate){ // mono na taxa exata pedida, sem grave (o grave atrapalha o encaixe)
+  const d=mono(buf).getChannelData(0),q=buf.sampleRate/rate,n=Math.floor(d.length/q),o=new Float64Array(n);
+  let y=0,px=0;for(let i=0;i<n;i++){const a=Math.floor(i*q),b=Math.max(a+1,Math.floor((i+1)*q));let s=0;for(let k=a;k<b;k++)s+=d[k];s/=(b-a);y=.97*(y+s-px);px=s;o[i]=y}
+  return{d:o,rate};
+}
+function loudestWin(d,rate,sec){const w=Math.round(rate*sec),st=Math.round(rate);let be=-1,bi=0;for(let i=0;i+w<=d.length;i+=st){let e=0;for(let j=i;j<i+w;j+=4)e+=d[j]*d[j];if(e>be){be=e;bi=i}}return bi}
+async function syncVideo(guide,mix,{drift=true}={}){ // onde o áudio da mix começa dentro do vídeo (s), com desvio de relógio
+  const G=bandMono(guide,2000),M=bandMono(mix,2000);await wait(0);
+  const wl=Math.min(M.d.length,Math.round(M.rate*40)),ws=loudestWin(M.d,M.rate,wl/M.rate),seg=M.d.subarray(ws,ws+wl);
+  const maxLag=Math.min(G.d.length,Math.round(G.rate*(guide.duration+5)));
+  const c=phat(G.d,seg,maxLag);await wait(0);
+  const coarse=c.lag/G.rate-ws/M.rate; // s: mix t=0 cai em guide t=coarse
+  const G8=bandMono(guide,8000),M8=bandMono(mix,8000);
+  const fine=t0=>{ // refina numa janela de 8 s da mix que começa em t0
+    const a0=Math.round((t0+coarse-.25)*G8.rate),m0=Math.round(t0*M8.rate),ln=Math.round(8*M8.rate);
+    if(a0<0||m0<0||m0+ln>M8.d.length||a0+ln+Math.round(.5*G8.rate)>G8.d.length)return null;
+    const r=phat(G8.d.subarray(a0,a0+ln+Math.round(.5*G8.rate)),M8.d.subarray(m0,m0+ln),Math.round(.5*G8.rate));
+    return{off:(a0+r.lag)/G8.rate-m0/M8.rate,conf:r.conf,t:t0}};
+  const pick=frac=>{const t=Math.max(0,Math.min(mix.duration-9,frac*mix.duration));const s=Math.round(t*M.rate),w=Math.round(8*M.rate);let be=-1,bt=t;for(let k=-3;k<=3;k++){const i=s+k*M.rate*2;if(i<0||i+w>M.d.length)continue;let e=0;for(let j=i;j<i+w;j+=8)e+=M.d[j]*M.d[j];if(e>be){be=e;bt=i/M.rate}}return bt};
+  const f1=fine(pick(.15)),f2=drift?fine(pick(.85)):null;await wait(0);
+  let lag=f1&&f1.conf>1.15?f1.off:coarse,ratio=1;
+  if(f1&&f2&&f1.conf>1.3&&f2.conf>1.3&&f2.t-f1.t>20){const dd=f2.off-f1.off;if(Math.abs(dd)>.002&&Math.abs(dd)<.25){ratio=1+dd/(f2.t-f1.t);lag=f1.off-f1.t*(ratio-1)}}
+  const conf=c.conf>2.2&&(!f1||f1.conf>1.3)?'alta':c.conf>1.5?'média':'baixa';
+  return{lag,ratio,conf,driftMs:f1&&f2?(f2.off-f1.off)*1000:0};
+}
+function placeAudio(mix,lag,ratio,dur,fadeOut){ // monta o som na linha do tempo do vídeo
+  const sr=mix.sampleRate,n=Math.round(dur*sr),ch=2,o=mk(ch,n,sr),src=[0,1].map(c=>mix.getChannelData(Math.min(c,mix.numberOfChannels-1)));
+  const fd=Math.round(sr*.02),fo=Math.round(sr*(fadeOut||0));
+  let first=-1,last=-1;
+  for(let c=0;c<ch;c++){const d=o.getChannelData(c),s=src[c];
+    for(let i=0;i<n;i++){const tm=(i/sr-lag)/ratio*sr;if(tm<0||tm>=s.length-1)continue;const k=Math.floor(tm),f=tm-k;d[i]=s[k]+(s[k+1]-s[k])*f;if(c===0){if(first<0)first=i;last=i}}}
+  if(first>=0)for(let c=0;c<ch;c++){const d=o.getChannelData(c);
+    for(let i=0;i<fd&&first+i<n;i++)d[first+i]*=i/fd;
+    for(let i=0;i<fd&&last-i>=0;i++)d[last-i]*=i/fd;
+    if(fo)for(let i=0;i<fo&&last-i>=0;i++){const x=i/fo;d[last-i]*=.5-.5*Math.cos(Math.PI*x)}}
+  return o;
+}
+function wav16(buf){ // WAV simples para a prévia tocar num <audio> (toca mesmo com o iPad no silencioso)
+  const n=buf.length,ch=2,b=new ArrayBuffer(44+n*4),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0))),sr=buf.sampleRate;
+  w(0,'RIFF');v.setUint32(4,36+n*4,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*4,true);
+  const L=buf.getChannelData(0),R=buf.getChannelData(Math.min(1,buf.numberOfChannels-1)),o=new Int16Array(b,44);
+  for(let i=0;i<n;i++){o[2*i]=Math.max(-32768,Math.min(32767,Math.round(L[i]*32767)));o[2*i+1]=Math.max(-32768,Math.min(32767,Math.round(R[i]*32767)))}
+  return new Blob([b],{type:'audio/wav'});
+}
+async function checkVideo(blob,enc,V,pa,nudge){ // abre o vídeo pronto e confere o som contra o som original do celular
+  const r={pts:[],codec:enc.codec,size:blob.size};
+  let out=null;try{const x=await videoAudio(new File([blob],'conferencia.'+enc.ext),true);out=x.raw;r.dur=x.src.dur}catch(e){}
+  if(!out&&enc.codec==='sowt')out=pa; // som sem compressão: o que foi gravado é exatamente o que foi montado
+  if(!out)return r;
+  r.lufs=await lufs(out);await wait(0);
+  const rate=8000,G=bandMono(V.raw,rate),O=bandMono(out,rate),win=10,pad=.3;
+  const m=mono(pa).getChannelData(0),sr=pa.sampleRate;let a=0,b=m.length-1;while(a<b&&Math.abs(m[a])<1e-4)a++;while(b>a&&Math.abs(m[b])<1e-4)b--;
+  const t0=a/sr+1,t1=b/sr-win-1;
+  for(const fr of [.1,.37,.63,.9]){if(t1<=t0)break;let best=null;
+    for(const dt of [0,-7,7]){const t=Math.max(t0,Math.min(t1,t0+(t1-t0)*fr+dt));
+      const o0=Math.round(t*rate),g0=Math.round((t-V.start-pad)*rate),ln=Math.round(win*rate),pd=Math.round(pad*rate);
+      if(g0<0||o0+ln>O.d.length||g0+ln+2*pd>G.d.length)continue;
+      const c=phat(G.d.subarray(g0,g0+ln+2*pd),O.d.subarray(o0,o0+ln),2*pd);await wait(0);
+      if(!best||c.conf>best.conf)best={conf:c.conf,t,off:(g0+c.lag)/rate+V.start-t}; // off +: o som saiu adiantado em relação à imagem
+      if(c.conf>1.6)break}
+    if(best&&best.conf>=1.15)r.pts.push({t:best.t,ms:best.off*1000+nudge})}
+  return r;
+}
+async function encodeTrack(buf,onp){ // AAC quando o navegador sabe gerar; senão, som sem compressão num .mov
+  const sr=buf.sampleRate,ch=2,frames=buf.length,L=buf.getChannelData(0),R=buf.getChannelData(Math.min(1,buf.numberOfChannels-1));
+  const fi={96000:0,88200:1,64000:2,48000:3,44100:4,32000:5,24000:6,22050:7}[sr];
+  if(window.AudioEncoder&&window.AudioDecoder&&fi!=null){try{
+    const cfg={codec:'mp4a.40.2',sampleRate:sr,numberOfChannels:ch,bitrate:256000};
+    if((await AudioEncoder.isConfigSupported(cfg)).supported){
+      const pk=[];let err=null;const enc=new AudioEncoder({output:c=>{const b=new Uint8Array(c.byteLength);c.copyTo(b);pk.push(b)},error:e=>{err=e}});enc.configure(cfg);
+      const B=4096;for(let i=0;i<frames;i+=B){const n=Math.min(B,frames-i),pl=new Float32Array(n*2);pl.set(L.subarray(i,i+n),0);pl.set(R.subarray(i,i+n),n);
+        enc.encode(new AudioData({format:'f32-planar',sampleRate:sr,numberOfFrames:n,numberOfChannels:2,timestamp:Math.round(i/sr*1e6),data:pl}));
+        if(i%(B*64)===0){onp&&onp(.8*i/frames);await wait(0)}if(err)throw err}
+      await enc.flush();enc.close();if(err)throw err;
+      const asc=[(2<<3)|(fi>>1),((fi&1)<<7)|(ch<<3)];
+      // mede o atraso que o codificador põe no começo (priming), decodificando de volta
+      let delay=2112;try{const out=[];const dec=new AudioDecoder({output:a=>{const f=new Float32Array(a.numberOfFrames);a.copyTo(f,{planeIndex:0,format:'f32-planar'});out.push(f);a.close()},error:()=>{}});
+        dec.configure({codec:'mp4a.40.2',sampleRate:sr,numberOfChannels:ch,description:new Uint8Array(asc)});
+        let ts=0;for(const b of pk.slice(0,Math.min(pk.length,Math.ceil(sr*6/1024)))){dec.decode(new EncodedAudioChunk({type:'key',timestamp:ts,data:b}));ts+=Math.round(1024/sr*1e6)}
+        await dec.flush();dec.close();const tot=out.reduce((s,x)=>s+x.length,0),y=new Float32Array(tot);let p=0;for(const x of out){y.set(x,p);p+=x.length}
+        const w0=Math.max(0,loudestWin(L.subarray(0,Math.min(frames,sr*5)),sr,1)),W=Math.min(sr,frames-w0);let be=-1,bd=delay;
+        if(W>2048)for(let d=0;d<=4096;d++){let s=0,e1=0;for(let i=w0;i<w0+W&&i+d<y.length;i+=2){s+=L[i]*y[i+d];e1+=y[i+d]*y[i+d]}const v=s/Math.sqrt(e1+1e-12);if(v>be){be=v;bd=d}}
+        delay=bd}catch(e){}
+      onp&&onp(.95);
+      const per=47,data=[],sizes=pk.map(b=>b.length);for(let i=0;i<pk.length;i+=per){const sl=pk.slice(i,i+per),t=new Uint8Array(sl.reduce((s,b)=>s+b.length,0));let q=0;for(const b of sl){t.set(b,q);q+=b.length}data.push(t)}
+      return{codec:'aac',sr,ch,sizes,frames,priming:delay,asc,perChunk:per,chunkCount:data.length,lastPer:pk.length-(data.length-1)*per,data,ext:'mp4'};
+    }}catch(e){}}
+  const per=sr,data=[];for(let i=0;i<frames;i+=per){const n=Math.min(per,frames-i),b=new Uint8Array(n*4),v=new DataView(b.buffer);
+    for(let j=0;j<n;j++){const dt=(Math.random()-Math.random())/32768;v.setInt16(j*4,Math.max(-32768,Math.min(32767,Math.round((L[i+j]+dt)*32767))),true);v.setInt16(j*4+2,Math.max(-32768,Math.min(32767,Math.round((R[i+j]+dt)*32767))),true)}
+    data.push(b);if(data.length%20===0){onp&&onp(.9*i/frames);await wait(0)}}
+  return{codec:'sowt',sr,ch,frames,priming:0,perChunk:per,chunkCount:data.length,lastPer:frames-(data.length-1)*per,data,ext:'mov'};
+}
+const PHONE=`<svg class="vphone" viewBox="0 0 92 168" aria-hidden="true"><rect x="3" y="3" width="86" height="162" rx="16" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/><rect x="10" y="16" width="72" height="136" rx="6" fill="#2b1a0f"/><rect x="34" y="8" width="24" height="4" rx="2" fill="var(--ink)"/>
+ <circle cx="46" cy="55" r="12" fill="#f6ead9"/><path d="M20 114c0-30 52-30 52 0z" fill="#f6ead9"/><line x1="17" y1="84" x2="45" y2="100" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><ellipse cx="54" cy="104" rx="15" ry="10" fill="#c98a4b" transform="rotate(28 54 104)"/><circle cx="51" cy="102" r="3" fill="#2b1a0f"/>
+ <circle cx="20" cy="26" r="3.5" fill="#e2473b"/><text x="27" y="29.5" font-size="9" font-weight="800" fill="#f6ead9" font-family="system-ui">REC</text>
+ <g fill="#ef6a2a"><rect x="18" y="128" width="4" height="10" rx="2"/><rect x="26" y="123" width="4" height="20" rx="2"/><rect x="34" y="126" width="4" height="14" rx="2"/><rect x="42" y="120" width="4" height="26" rx="2"/><rect x="50" y="125" width="4" height="16" rx="2"/><rect x="58" y="122" width="4" height="22" rx="2"/><rect x="66" y="127" width="4" height="12" rx="2"/></g></svg>`;
+function videoPanel(name){ // bloco "Vídeo" na tela final, com passo a passo
+  const own=S.form==='master'&&T.full.vfile;
+  const steps=own?['<b>Seu vídeo já está aqui.</b> A música veio dele.','Toque em <b>Preparar o vídeo</b>: eu troco o som do celular pelo som tratado, no tempo certo.','Assista à prévia e toque em <b>Baixar o vídeo</b>. Eu confiro a sincronia e te mostro o resultado.']
+    :['<b>Grave no celular</b> enquanto grava o áudio na mesa, em pé ou deitado. Não precisa bater palma: eu acho o encaixe pela música.','<b>Use o vídeo original</b>: no iPhone, Fotos → Compartilhar → Salvar em Arquivos. Pelo WhatsApp a qualidade cai.','<b>Escolha o vídeo aqui</b>: eu encaixo o som tratado no tempo certo.','Assista à prévia e <b>baixe</b>. Eu confiro a sincronia e te mostro o resultado.'];
+  return`<div class="vbox dl" id="vbox" ${dl?'':'hidden'}><h3>Seu vídeo com o som tratado</h3>
+   <div class="vhow">${PHONE}<ol class="vsteps">${steps.map(t=>`<li>${t}</li>`).join('')}</ol></div>
+   <div class="row">${own?'<button class="go" id="vgo">Preparar o vídeo com o som novo</button>':'<label class="go" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:14px;cursor:pointer">Escolher o vídeo<input type="file" id="vfile" accept="video/*,.mp4,.mov,.m4v" hidden></label>'}</div>
+   <div id="vwork"></div><p class="hint">Até 6 minutos. A imagem é copiada do jeito que veio: a qualidade não muda.</p></div>`;
+}
+function videoReport(r,vid,enc,V){ // "Conferência do vídeo": o que foi verificado no arquivo pronto
+  const w=vid.videoWidth,h=vid.videoHeight,big=Math.max(w,h),small=Math.min(w,h);
+  const res=!w?'':small>=2160||big>=3840?'4K':small>=1440?'2K':small>=1080?'Full HD (1080p)':small>=720?'HD (720p)':`${small}p`;
+  const li=[`<b>Imagem:</b> copiada sem mudanças${w?` · ${res}, ${w}×${h} (${h>w?'em pé':'deitado'})`:''} · ${fmt(V.src.dur)}`];
+  if(r.lufs!=null)li.push(`<b>Som:</b> o tratado, em ${n1(r.lufs)} LUFS${r.lufs>-15.5&&r.lufs<-12.5?' <span class="ok">✓</span> no padrão das plataformas':''}`);
+  if(r.pts.length>=2){const mx=Math.max(...r.pts.map(p=>Math.abs(p.ms))),aj=V.nudge?` (já contando o seu ajuste de ${V.nudge>0?'+':''}${V.nudge} ms)`:'';
+    const shown=mx<1?'menos de 1 ms':`${n1(mx)} ms`;
+    li.push(mx<=20?`<b>Sincronia:</b> conferida em ${r.pts.length} pontos da música · diferença máxima de ${shown}${aj} <span class="ok">✓</span>`
+      :mx<=45?`<b>Sincronia:</b> conferida em ${r.pts.length} pontos · diferença máxima de ${n1(mx)} ms${aj}: boa, ninguém percebe.`
+      :`<b>Sincronia:</b> em ${r.pts.length} pontos a diferença chegou a ${n1(mx)} ms${aj}. Confira a prévia e, se precisar, use o ajuste fino e baixe de novo.`)}
+  else li.push('<b>Sincronia:</b> não consegui medir no arquivo pronto (o som do celular está muito diferente do som da mesa). Confira pela prévia.');
+  li.push(`<b>Arquivo:</b> ${enc.codec==='aac'?'MP4 com som AAC':'MOV com som sem compressão'} · ${Math.round(r.size/1e6)} MB`);
+  return`<div class="vrep" id="vrep"><h4>Conferência do vídeo</h4><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+}
+function bindVideo(name){
+  const vw=()=>$('#vwork');
+  let V=null; // {file,src,guide,start,sync,nudge}
+  const run=async f=>{
+    stop();const w=vw();w.innerHTML='<p class="sub"><span class="spin"></span><span id="vst">Lendo o vídeo…</span></p>';
+    const st=t=>{const e=$('#vst');if(e)e.textContent=t};
+    try{
+      if(f.size>VLIM.size)throw Object.assign(new Error('grande'),{friendly:'Esse vídeo é grande demais (mais de 4 GB). Grave em 1080p ou corte só o trecho da música.'});
+      if(isMobile()&&f.size>VLIM.mobile)st('Vídeo grande: no celular pode demorar. Se travar, use o computador.');
+      const va=await videoAudio(f);st('Procurando onde a música encaixa no vídeo…');await wait(30);
+      const mix=T.mst.cur,own=S.form==='master'&&T.full.vfile===f;
+      const sy=await syncVideo(va.raw,mix,{drift:!own});
+      V={file:f,src:va.src,raw:va.raw,start:va.start,sync:sy,nudge:0};
+      view();
+    }catch(e){w.innerHTML=`<p class="ask">${esc(e&&e.friendly||'Não consegui abrir esse vídeo. Use o vídeo original do celular (MP4 ou MOV).')}</p>`}
+  };
+  const lagNow=()=>V.sync.lag+V.start+V.nudge/1000;
+  const nTxt=()=>V.nudge?`${V.nudge>0?'+':''}${V.nudge} ms (som ${V.nudge>0?'atrasado':'adiantado'})`:'nenhum';
+  const view=()=>{
+    const s=V.sync,w=vw(),lg=lagNow(),orig=URL.createObjectURL(V.file);
+    w.innerHTML=`<p class="sub">${s.conf==='baixa'?'<i class="ic ic-warn"></i> Não tive certeza do encaixe: confira na prévia e ajuste se precisar.':`Encaixe encontrado <i class="ic ic-ok"></i> (confiança ${s.conf}).`} ${Math.abs(lg)<.05?'O som está alinhado com a imagem':`A música ${lg>=0?`começa ${n1(lg)} s depois do início do vídeo`:`começa ${n1(-lg)} s antes do vídeo`}`}${Math.abs(s.driftMs)>2?`; corrigi um desvio de ${n1(Math.abs(s.driftMs))} ms entre os aparelhos`:''}.</p>
+     <video id="vprev" playsinline controls preload="metadata" style="width:100%;max-height:52vh;border-radius:14px;background:#000"></video>
+     <p class="hint" id="vpst" style="margin-top:6px"><span class="spin"></span>Preparando a prévia: é o próprio vídeo final, do jeito que vai baixar.</p>
+     <div class="row" style="margin-top:8px"><div class="ab" role="group" aria-label="Qual som ouvir no vídeo" style="margin-top:0"><button data-vs="new" class="on">Som novo</button><button data-vs="old">Som do celular</button></div></div>
+     <div class="panel"><h3>Ajuste fino do encaixe</h3><p class="hint" style="margin-top:2px">Só use se, no vídeo, a boca ou a mão no violão não baterem com o som. Os números são em milésimos de segundo (ms): 10 ms é um toque bem pequeno, 40 ms um pouco maior. Na maioria dos vídeos não precisa mexer.</p>
+      <div class="row" style="margin-top:8px"><div class="ab" role="group" aria-label="Ajuste fino do encaixe" style="margin-top:0"><button data-n="-40">−40</button><button data-n="-10">−10</button><button data-n="10">+10</button><button data-n="40">+40</button></div><button class="ghost" id="vzero">Zerar</button></div>
+      <p class="hint"><b>−</b> adianta o som · <b>+</b> atrasa o som · Ajuste atual: <b id="vn">${nTxt()}</b></p></div>
+     <div class="row"><button class="go" id="vsave">Baixar o vídeo</button></div><p class="hint" id="vnote"></p>`;
+    const vid=$('#vprev'),st=$('#vpst'),aud=new Audio();aud.setAttribute('playsinline','');aud.preload='auto';
+    let mode='new',fallback=false,cur=null,aurl=null,building=null,tmr=null;
+    const swap=(src,muted)=>{const t=vid.currentTime||0,was=!vid.paused;vid.muted=!!muted;if(vid.src!==src){vid.src=src;vid.addEventListener('loadedmetadata',()=>{try{vid.currentTime=t}catch(e){}if(was){const q=vid.play();if(q&&q.catch)q.catch(()=>{})}},{once:true})}};
+    const apply=()=>{$$('[data-vs]').forEach(b=>b.classList.toggle('on',b.dataset.vs===mode));
+      if(!cur){swap(orig,false);return}
+      if(!fallback){swap(mode==='new'?cur.url:orig,false);return}
+      swap(orig,mode==='new');if(mode!=='new')aud.pause();else if(!vid.paused){aud.currentTime=vid.currentTime;const q=aud.play();if(q&&q.catch)q.catch(()=>{})}};
+    vid.onplay=()=>{if(fallback&&mode==='new'&&cur){aud.currentTime=vid.currentTime;const q=aud.play();if(q&&q.catch)q.catch(()=>{})}};
+    vid.onpause=()=>aud.pause();vid.onseeked=()=>{if(fallback)aud.currentTime=vid.currentTime};
+    vid.ontimeupdate=()=>{if(fallback&&mode==='new'&&!vid.paused&&!aud.paused&&Math.abs(aud.currentTime-vid.currentTime)>.08)aud.currentTime=vid.currentTime};
+    const build=async()=>{const nudge=V.nudge;
+      const pa=placeAudio(T.mst.cur,lagNow(),V.sync.ratio,V.src.dur,S.fade||0);await wait(0);
+      const enc=await encodeTrack(pa,p=>{if(st)st.innerHTML=`<span class="spin"></span>Preparando a prévia… ${Math.round(p*100)}%`});
+      const blob=mp4Write(V.src,enc);
+      if(cur&&cur.url)URL.revokeObjectURL(cur.url);
+      cur={nudge,pa,enc,blob,url:URL.createObjectURL(blob)};V.out=cur;
+      fallback=!vid.canPlayType(blob.type); // o navegador não toca esse formato: a prévia usa a imagem original + o som novo à parte
+      if(fallback){if(aurl)URL.revokeObjectURL(aurl);aurl=URL.createObjectURL(wav16(pa));aud.src=aurl}
+      if(st)st.innerHTML=fallback?'Prévia pronta. Neste navegador o vídeo final não toca aqui dentro, então você ouve o som novo junto com a imagem original.':'Prévia pronta: é o próprio vídeo final, com o som novo.';
+      apply();return cur};
+    const rebuild=()=>{clearTimeout(tmr);if(st)st.innerHTML='<span class="spin"></span>Atualizando a prévia com o ajuste…';tmr=setTimeout(()=>{building=build().catch(()=>{if(st)st.textContent='Não consegui montar a prévia aqui. O download continua funcionando.'})},350)};
+    apply();building=build().catch(()=>{if(st)st.textContent='Não consegui montar a prévia aqui. O download continua funcionando.'});
+    $$('[data-vs]').forEach(b=>b.onclick=()=>{mode=b.dataset.vs;apply()});
+    const setN=v=>{V.nudge=v;$('#vn').textContent=nTxt();rebuild()};
+    $$('[data-n]').forEach(b=>b.onclick=()=>setN(V.nudge+(+b.dataset.n)));
+    $('#vzero').onclick=()=>{if(V.nudge)setN(0)};
+    $('#vsave').onclick=async()=>{const note=$('#vnote'),box=$('#vrep');vid.pause();if(box)box.remove();
+      note.textContent='Conferindo seu acesso…';if(!await stillOk()){note.textContent='';return}
+      let o;
+      try{note.textContent='Preparando o vídeo…';try{await building}catch(e){}
+        o=cur&&cur.nudge===V.nudge?cur:await build();
+        const fn=`${name} - video ${STY[S.style].t}.${o.enc.ext}`;
+        await dl.save({filename:fn,data:o.blob});
+        note.textContent='Vídeo salvo! Agora estou conferindo o arquivo pronto…';
+      }catch(e){note.textContent=e&&e.code==='declined'?'Download cancelado.':'Não consegui salvar o vídeo aqui'+(IN_CLAUDE?' dentro do Claude. No seu site ele sai direto.':'. Tente de novo.');return}
+      try{const r=await checkVideo(o.blob,o.enc,V,o.pa,o.nudge);note.textContent='';vw().insertAdjacentHTML('beforeend',videoReport(r,vid,o.enc,V));}
+      catch(e){note.textContent=`Vídeo salvo! (${o.enc.codec==='aac'?'MP4 com som AAC':'MOV com som sem compressão'} · ${Math.round(o.blob.size/1e6)} MB)`}};
+  };
+  const g=$('#vgo');if(g)g.onclick=()=>run(T.full.vfile);
+  const fi=$('#vfile');if(fi)fi.onchange=()=>fi.files[0]&&run(fi.files[0]);
+}
 /* ================= sincronia e fase ================= */
 function decim(d,D,max){const n=Math.min(Math.floor(d.length/D),max),o=new Float64Array(n);for(let i=0;i<n;i++){let s=0;for(let k=0;k<D;k++)s+=d[i*D+k];o[i]=s/D}return o}
 async function xcorr(x,y,maxLag){ // correlação cruzada por FFT; devolve atraso de y em relação a x, força e confiança
@@ -1092,16 +1555,29 @@ function shiftBuf(buf,sec){ // sec>0 atrasa, sec<0 adianta
   const sr=buf.sampleRate,k=Math.round(sec*sr),n=buf.length,o=mk(buf.numberOfChannels,n,sr);
   for(let c=0;c<buf.numberOfChannels;c++){const d=buf.getChannelData(c),e=o.getChannelData(c);for(let i=0;i<n;i++){const j=i-k;e[i]=j>=0&&j<n?d[j]:0}}return o;
 }
+async function roomOf(m){ // quanto de sala/reverb já veio na gravação: a sala "enche" os vales entre as sílabas
+  const f=await render(m,1,c=>series([bq(c,'highpass',500),bq(c,'highpass',500),bq(c,'lowpass',4000),bq(c,'lowpass',4000)]));
+  const d=f.getChannelData(0),n=Math.round(f.sampleRate*.01),M=Math.floor(d.length/n),E=new Float64Array(M);
+  for(let i=0;i<M;i++){let s=0;for(let j=i*n;j<(i+1)*n;j++)s+=d[j]*d[j];E[i]=10*Math.log10(s/n+1e-12)}
+  const srt=Float64Array.from(E).sort(),pc=(a,q)=>a[Math.min(a.length-1,Math.floor(q*a.length))],top=pc(srt,.97),fl=pc(srt,.05);
+  const deps=[],bots=[];for(let i=0;i+100<=M;i+=50){const w=Float64Array.from(E.subarray(i,i+100)).sort();if(w[99]<top-8)continue;deps.push(pc(w,.95)-pc(w,.08));bots.push(pc(w,.08)-fl)}
+  if(deps.length<5)return null;
+  const med=a=>{const x=a.slice().sort((p,q)=>p-q);return x[Math.floor(x.length/2)]},dip=med(deps),bot=med(bots);
+  const cat=bot<8||dip>=28?'seca':dip>=22?'pouca':'muita';
+  return{dip,bot,cat,pos:cat==='seca'?clamp((34-dip)/20,.04,.3):clamp((34-dip)/20,.3,.96)};
+}
 async function processTrack(t,raw,name,sameTake){
   const tr=T[t],isV=t.startsWith('voz');
   tr.phaseNotes=null;if(t.startsWith('vio')){const fp=fixPair(raw);if(fp){raw=fp.buf;tr.phaseNotes=fp.notes}}
   tr.info={dur:raw.duration,ch:raw.numberOfChannels,sr:raw.sampleRate};tr.name=name;
   status('Medindo volume, timbre e ruído…');await wait(30);
   const m=mono(raw);tr.an=await analyze(m,t);
+  if(isV){const lo=f0low(m);tr.f0lo=lo;tr.hpAuto=lo?clamp(Math.round(lo*.75/5)*5,70,110):0;const tn=await tonal(raw);tr.prox=Math.max(tn[0]-NAT_EQ[0],tn[1]-NAT_EQ[1])>6}
   status('Procurando problemas no tempo…');await wait(30);
   tr.ev=await detect(raw,m,t);status('Medindo o timbre faixa por faixa…');tr.tn=await tonal(m);
   status('Preparando…');await wait(30);
   const keep=isV?m:raw;tr.base=scaled(keep,un(-20-tr.an.lufs));tr.cur=tr.base;tr.choices={};tr.hasRev=null;tr.off=0;tr.base0=tr.base;
+  tr.room=null;if(isV||t==='full'){status('Medindo quanto de sala tem na gravação…');await wait(30);try{tr.room=await roomOf(m);if(tr.room)tr.hasRev=tr.room.cat==='muita'}catch(e){}}
   if(sameTake&&t!=='voz')tr.sync={lag:0,conf:'mesa'};
   else if(t!=='voz'&&t!=='full'&&T.voz.base){status('Conferindo a sincronia com a voz…');await wait(30);tr.sync=await syncTo(T.voz.base,tr.base)}else tr.sync=null;
   if(t==='vio')S.noGuitar=false;
@@ -1120,7 +1596,7 @@ function multiView(){
     $('#stage').innerHTML=`<div class="kick">Começo</div><h2>Fase ${S.phase+1} · Arquivo multicanal</h2><p class="sub">Um WAV com vários canais juntos, como gravam as mesas Yamaha e os gravadores multipista. Eu separo os canais e você me diz o que é cada um.</p>
      <label class="drop" id="drop"><svg viewBox="0 0 48 48" fill="none" stroke="var(--brand)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 32V8M14 18l10-10 10 10M8 32v8h32v-8"/></svg>Toque para escolher o arquivo da mesa<span style="font-weight:600;color:var(--soft);font-size:14px">WAV com 2 a 32 canais</span><input type="file" id="file" accept="audio/*,.wav"></label>
      <p class="hint">Arquivos multicanal são grandes: músicas de até uns 6 minutos funcionam melhor no iPad.</p>`;
-    say(['Gravou na <b>mesa</b>? 🎛️','Sobe o arquivo do jeito que saiu dela. Eu separo os canais.']);
+    say(['Gravou na <b>mesa</b>?','Sobe o arquivo do jeito que saiu dela. Eu separo os canais.']);
     const fi=$('#file'),dr=$('#drop'),ld=async f=>{
       $('#stage').innerHTML=`<h2>Arquivo multicanal</h2><p class="sub"><span class="spin"></span><span id="st">Abrindo ${esc(f.name)}…</span></p>`;
       try{if(f.size>1500e6)throw new Error('arquivo muito grande');let ab=await f.arrayBuffer();status('Separando os canais…');
@@ -1130,7 +1606,7 @@ function multiView(){
         if(!voc.length&&live.length){voc.push(live[0]);gtr.splice(gtr.indexOf(live[0]),1)}
         ch.forEach(x=>x.role='ign');voc.slice(0,2).forEach((x,i)=>x.role=i?'voz2':'voz');gtr.slice(0,2).forEach((x,i)=>x.role=i?'vio2':'vio');
         S.mc={raw,ch,name:f.name.replace(/\.[^.]+$/,''),file:f};multiView();
-      }catch(e){multiView();say(['Não consegui abrir esse arquivo 😕','Ele precisa ser um WAV. Se a mesa gravou em outro formato, me conta qual.']);const h=$('.hint');if(h)h.textContent='Detalhe técnico: '+String(e&&e.message||e).slice(0,160)}};
+      }catch(e){multiView();say(['Não consegui abrir esse arquivo','Ele precisa ser um WAV. Se a mesa gravou em outro formato, me conta qual.']);const h=$('.hint');if(h)h.textContent='Detalhe técnico: '+String(e&&e.message||e).slice(0,160)}};
     fi.onchange=()=>fi.files[0]&&ld(fi.files[0]);
     dr.ondragover=e=>{e.preventDefault();dr.classList.add('over')};dr.ondragleave=()=>dr.classList.remove('over');
     dr.ondrop=e=>{e.preventDefault();dr.classList.remove('over');const f=e.dataTransfer.files[0];if(f)ld(f)};
@@ -1141,7 +1617,7 @@ function multiView(){
    ${playerHTML}<p class="meter" id="nowch"></p>
    <div class="chans">${mc.ch.map(x=>`<div class="chan${x.empty?' off':''}"><button class="play sm" data-pc="${x.c}" aria-label="Ouvir canal ${x.c+1}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button><div><b>Canal ${x.c+1}</b><span>${x.empty?'vazio, sem sinal':`nível ${n1(x.rms)} dB · som em ${Math.round(x.act*100)}% do tempo`}</span></div><select data-rc="${x.c}" aria-label="Papel do canal ${x.c+1}">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}"${x.role===k?' selected':''}>${v}</option>`).join('')}</select></div>`).join('')}</div>
    <div class="row"><button class="go" id="ok">Separar e analisar</button><button class="ghost" id="swapm">Trocar arquivo</button></div><p class="hint" id="mcnote"></p>`;
-  say(['Separei os canais! 🎛️','Os que têm pausas eu marquei como <b>voz</b>, e os contínuos como <b>violão</b>. Confere ouvindo cada um.']);
+  say(['Separei os canais!','Os que têm pausas eu marquei como <b>voz</b>, e os contínuos como <b>violão</b>. Confere ouvindo cada um.']);
   const first=mc.ch.find(x=>!x.empty)||mc.ch[0];setPair(chanBuf(mc.raw,[first.c]),null);makePeaks(pair.a);marks=[];bindPlayer();
   $$('[data-pc]').forEach(b=>b.onclick=()=>{const c=+b.dataset.pc;stop();setPair(chanBuf(mc.raw,[c]),null);makePeaks(pair.a);$('#nowch').textContent='Tocando: canal '+(c+1);play()});
   $$('[data-rc]').forEach(sel=>sel.onchange=()=>{mc.ch[+sel.dataset.rc].role=sel.value});
@@ -1159,6 +1635,7 @@ function multiView(){
   };
 }
 async function decodeFor(t,f){
+  if(isVideoFile(f)){try{const va=await videoAudio(f);T[t].vfile=f;return va.raw}catch(e){if(e.friendly)throw e;if(f.size>400e6)throw e}}
   let ab=await f.arrayBuffer();const first=t==='voz'||t==='full'||t==='multi';
   const rate=first?(wavRate(ab)||(t==='full'||t==='multi'?44100:0)):T.voz.base.sampleRate;let dec=ac();if(rate){try{dec=new OAC(t==='full'?2:1,1,rate)}catch(e){dec=ac()}}
   const raw=await new Promise((res,rej)=>{const p=dec.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej)});ab=null;return raw;
@@ -1181,7 +1658,7 @@ function saveState(){clearTimeout(saveT);saveT=setTimeout(()=>{
 },400)}
 async function restore(st){
   stop();$('#stage').innerHTML=`<h2>Retomando seu projeto</h2><p class="sub"><span class="spin"></span><span id="st">Abrindo os arquivos…</span></p><div class="bar"><i id="rbar"></i></div>`;
-  say(['Bem-vindo de volta! 🎸','Estou refazendo cada passo que você escolheu. Pode levar um minutinho.']);
+  say(['Bem-vindo de volta!','Estou refazendo cada passo que você escolheu. Pode levar um minutinho.']);
   Object.assign(S,{form:st.form,multi:st.multi,mcRoles:st.mcRoles,style:st.style,gtype:st.gtype,noGuitar:st.noGuitar,pan:st.pan,bpm:st.bpm,fade:st.fade,fmt:st.fmt});
   Object.keys(T).forEach(k=>T[k]={});if(st.ref)T.ref=st.ref;buildPH();
   const bar=p=>{const b=$('#rbar');if(b)b.style.width=Math.round(p*100)+'%'};
@@ -1205,27 +1682,28 @@ async function restore(st){
 async function load(t,f){
   const tr=T[t],isV=t.startsWith('voz'),first=t==='voz'||t==='full';
   $('#stage').innerHTML=`<h2>${NM[t][1]}</h2><p class="sub"><span class="spin"></span><span id="st">Abrindo ${esc(f.name)}…</span></p>`;
-  say(['Recebi! Deixa eu dar uma ouvida… 🎧',isV?'Estou procurando estouros, plosivas, sons soltos e chiado…':t==='full'?'Estou medindo volume, timbre, dinâmica e abertura…':'Estou medindo o timbre e procurando ruídos…']);
+  say(['Recebi! Deixa eu dar uma ouvida…',isV?'Estou procurando estouros, plosivas, sons soltos e chiado…':t==='full'?'Estou medindo volume, timbre, dinâmica e abertura…':'Estou medindo o timbre e procurando ruídos…']);
   try{
-    if(f.size>400e6)throw new Error('arquivo muito grande ('+Math.round(f.size/1e6)+' MB)');
+    if(f.size>(isVideoFile(f)?VLIM.size:400e6))throw new Error('arquivo muito grande ('+Math.round(f.size/1e6)+' MB)');
     status('Decodificando o áudio…');const raw=await decodeFor(t,f);
     await processTrack(t,raw,f.name);saveFile(t,f);saveState();
     analysisView(t,true);
-  }catch(e){upload(t);say(['Ops, não consegui abrir esse arquivo 😕',t==='full'?'Tente um WAV, MP3, M4A ou vídeo MP4.':'Tente um WAV, MP3 ou M4A. Se for vídeo, exporte só o áudio antes.']);const h=$('.hint');if(h)h.textContent='Detalhe técnico: '+String(e&&e.message||e).slice(0,160)}
+  }catch(e){upload(t);say(e&&e.friendly?['Ops',e.friendly]:['Ops, não consegui abrir esse arquivo',t==='full'?'Tente um WAV, MP3, M4A ou o vídeo original do celular (MP4 ou MOV).':'Tente um WAV, MP3 ou M4A.']);const h=$('.hint');if(h)h.textContent='Detalhe técnico: '+String(e&&e.message||e).slice(0,160)}
 }
 function analysisView(t,fresh){
   const tr=T[t],a=tr.an,i=tr.info,isV=t.startsWith('voz'),isG=t.startsWith('vio'),fl=[],ev=tr.ev,cnt=k=>ev.filter(e=>e.type===k).length;
-  if(cnt('estouro'))fl.push(`⚠️ <b>${cnt('estouro')} estouro${cnt('estouro')>1?'s':''}</b> na gravação. Estouro não tem conserto perfeito: se der, regrave esses trechos.`);
+  if(cnt('estouro'))fl.push(`<b>${cnt('estouro')} estouro${cnt('estouro')>1?'s':''}</b> na gravação. Estouro não tem conserto perfeito: se der, regrave esses trechos.`);
   if(a.crest<11)fl.push(t==='full'?'Essa música <b>já parece masterizada</b>. Vou pegar leve na dinâmica.':'Esse áudio <b>já parece comprimido</b> ou masterizado. Vou pegar leve.');
   if(cnt('plosiva'))fl.push(`<b>${cnt('plosiva')} plosiva${cnt('plosiva')>1?'s':''}</b> (estouro de ar no P e no B).`);
   if(cnt('solto'))fl.push(`<b>${cnt('solto')} ${cnt('solto')>1?'sons':'som'} solto${cnt('solto')>1?'s':''}</b> no meio do silêncio (ruídos, batidas, respirações fortes).`);
-  if(t!=='full'&&a.floor>-62)fl.push('Tem <b>chiado de fundo</b> constante.');else if(a.floor<-78&&t!=='full')fl.push('Silêncio limpo entre as partes. 👌');
+  if(t!=='full'&&a.floor>-62&&a.hiss)fl.push('Tem <b>chiado de fundo</b> constante.');else if(a.floor<-78&&t!=='full')fl.push('Silêncio limpo entre as partes.');
   if(a.low>-14)fl.push('Tem <b>ronco grave</b> (abaixo de 80 Hz).');
+  if(isV&&tr.prox)fl.push('A voz tem <b>efeito de proximidade</b> (cantada bem perto do microfone): sobra médio-grave, o som "embola". Vou controlar isso na Equalização.');
   if(isV){if(a.air>-22)fl.push('A voz já está <b>brilhante</b>.');else if(a.air<-32)fl.push('A voz está um pouco <b>abafada</b>.');if(a.sib>-16)fl.push('Os <b>"S"</b> estão fortes.')}
   if(t==='full'){if(a.air<-32)fl.push('A música está um pouco <b>abafada</b> nos agudos.');if(i.ch===1)fl.push('A música veio em <b>mono</b>: posso abrir um pouco no passo Estéreo.');fl.push('Lembre: numa mix pronta eu não consigo mudar o equilíbrio entre a voz e o violão, só o som da música inteira.')}
   let gsug='';if(isG){gsug=a.air<-30?'nylon':'aco';if(t==='vio')fl.push(`Pelo timbre, parece violão de <b>${gsug==='nylon'?'nylon':'aço'}</b>.`)}
-  if(t!=='voz'&&t!=='full'&&T.voz.info){const d=Math.abs(i.dur-T.voz.info.dur);if(d>.5)fl.push(`⚠️ Esse arquivo tem ${n1(d)} s de diferença da voz. Confira se todos foram exportados do mesmo ponto.`)}
-  if(tr.phaseNotes)tr.phaseNotes.forEach(x=>fl.push('🎙️ Microfones: '+x+'.'));
+  if(t!=='voz'&&t!=='full'&&T.voz.info){const d=Math.abs(i.dur-T.voz.info.dur);if(d>.5)fl.push(`<i class="ic ic-warn"></i> Esse arquivo tem ${n1(d)} s de diferença da voz. Confira se todos foram exportados do mesmo ponto.`)}
+  if(tr.phaseNotes)tr.phaseNotes.forEach(x=>fl.push('Microfones: '+x+'.'));
   tr.gsug=gsug;
   const nextTxt={voz:'Escolher o estilo',full:'Escolher o estilo',vio:'Escolher o tipo de violão'}[t]||'Continuar';
   $('#stage').innerHTML=`<div class="kick">${LBL[t]} · análise</div><h2>O que eu ouvi n${NM[t][0]}</h2><p class="sub">${esc(tr.name)}</p>${playerHTML}
@@ -1242,18 +1720,18 @@ function analysisView(t,fresh){
      <div class="row nud">${[-10,-1,1,10].map(v=>`<button class="ghost" data-nud="${v}">${v>0?'+':''}${v} ms</button>`).join('')}<span id="soff"></span></div></div>`:''}
    <div class="row"><button class="go" id="next">${nextTxt}</button><button class="ghost" id="swap">Trocar arquivo</button></div>`;
   setPair(tr.base,null);makePeaks(tr.base);waveCol='#ef6a2a';marks=ev;bindPlayer();bindChips();
-  say(fresh?['Pronto, ouvi tudo! ✅',ev.length?'Marquei na forma de onda <b>onde</b> estão os problemas. Toque numa marca para ouvir o trecho.':'Não encontrei estouros, plosivas nem sons soltos. 👏','Vou usar essa análise para sugerir cada passo.']:[`Essa é a análise d${NM[t][0]}. Quer seguir?`]);
+  say(fresh?['Pronto, ouvi tudo!',ev.length?'Marquei na forma de onda <b>onde</b> estão os problemas. Toque numa marca para ouvir o trecho.':'Não encontrei estouros, plosivas nem sons soltos.','Vou usar essa análise para sugerir cada passo.']:[`Essa é a análise d${NM[t][0]}. Quer seguir?`]);
   if(tr.sync){
     const sy=tr.sync,ms=v=>n1(Math.abs(v*1000))+' ms';
-    const upd=()=>{$('#synctxt').innerHTML=sy.conf==='mesa'?'Gravado junto com a voz no mesmo arquivo da mesa: <b>já está em sincronia</b>. 👌':sy.conf==='nenhuma'?'Não deu para medir automaticamente: com microfones separados, um não capta o outro. Toque em <b>Ouvir junto</b> e, se sentir atraso, ajuste com os botões de ms.':
-        Math.abs(sy.lag)<.003?`Medi pelo ${sy.how} (confiança ${sy.conf}): está <b>em sincronia</b> com a voz. 👌`:`Medi pelo ${sy.how} (confiança ${sy.conf}): este canal está <b>${ms(sy.lag)} ${sy.lag>0?'atrasado':'adiantado'}</b> em relação à voz.`;
+    const upd=()=>{$('#synctxt').innerHTML=sy.conf==='mesa'?'Gravado junto com a voz no mesmo arquivo da mesa: <b>já está em sincronia</b>.':sy.conf==='nenhuma'?'Não deu para medir automaticamente: com microfones separados, um não capta o outro. Toque em <b>Ouvir junto</b> e, se sentir atraso, ajuste com os botões de ms.':
+        Math.abs(sy.lag)<.003?`Medi pelo ${sy.how} (confiança ${sy.conf}): está <b>em sincronia</b> com a voz.`:`Medi pelo ${sy.how} (confiança ${sy.conf}): este canal está <b>${ms(sy.lag)} ${sy.lag>0?'atrasado':'adiantado'}</b> em relação à voz.`;
       $('#soff').textContent=tr.off?`ajuste aplicado: ${tr.off>0?'+':'−'}${ms(tr.off)}`:'sem ajuste'};
     const apply=off=>{stop();tr.off=off;tr.base=Math.abs(off)<1e-5?tr.base0:shiftBuf(tr.base0,off);tr.cur=tr.base;tr.choices={};setPair(tr.base,null);makePeaks(tr.base);bindPlayer();upd()};
     $('#sauto').onclick=()=>apply(-sy.lag);$('#sauto').disabled=sy.conf==='nenhuma'||sy.conf==='mesa'||Math.abs(sy.lag)<.003;
     $$('[data-nud]').forEach(b=>b.onclick=()=>apply(tr.off+(+b.dataset.nud)/1000));
     $('#sjunto').onclick=()=>{stop();const v=T.voz.base,len=Math.max(v.length,tr.base.length),j=sum2([{buf:v,g:1},{buf:tr.base,g:1}],len,v.sampleRate);setPair(j,null);makePeaks(j);bindPlayer();play()};
     upd();
-    if(fresh&&sy.conf!=='nenhuma'&&Math.abs(sy.lag)>=.003)say(['Pronto, ouvi tudo! ✅',`Atenção: este canal está <b>${ms(sy.lag)} ${sy.lag>0?'atrasado':'adiantado'}</b> em relação à voz. Toque em <b>Corrigir automaticamente</b>.`]);
+    if(fresh&&sy.conf!=='nenhuma'&&Math.abs(sy.lag)>=.003)say(['Pronto, ouvi tudo!',`Atenção: este canal está <b>${ms(sy.lag)} ${sy.lag>0?'atrasado':'adiantado'}</b> em relação à voz. Toque em <b>Corrigir automaticamente</b>.`]);
   }
   $('#next').onclick=()=>go(S.phase+1);
   $('#swap').onclick=()=>{stop();T[t]={};if(t==='voz'){['voz2','vio','vio2'].forEach(x=>T[x]={})}T.mix={};T.mst={};S.reached=S.phase;go(S.phase)};
@@ -1266,28 +1744,29 @@ function refView(){
     $('#stage').innerHTML=`<div class="kick">Mix · referência</div><h2>Sua mix × "${esc(r.short)}"</h2><p class="sub">Quanto a sua mix tem a mais (vermelho) ou a menos (azul) que a referência em cada faixa. O master vai aproximar as duas.</p>
      <div class="cmp">${rows}</div>
      <div class="stats"><div class="stat"><b>${n1(r.lufs)}</b><span>LUFS da referência</span></div><div class="stat"><b>${n1(r.lufsT)}</b><span>alvo que vou usar</span></div></div>
-     ${r.noisy?`<p class="ask">⚠️ Essa referência tem bastante <b>som ambiente</b> (rua, plateia, vento). Esse ruído conta como "brilho" e pode enganar a comparação. Para timbre, o ideal é uma gravação de estúdio.</p>`:''}
+     ${r.noisy?`<p class="ask">Essa referência tem bastante <b>som ambiente</b> (rua, plateia, vento). Esse ruído conta como "brilho" e pode enganar a comparação. Para timbre, o ideal é uma gravação de estúdio.</p>`:''}
      ${r.lufs>r.lufsT+.05?`<p class="hint">A referência está em ${n1(r.lufs)} LUFS, alta demais para streaming (as plataformas abaixariam o volume). Vou usar ${n1(r.lufsT)}.</p>`:''}
      <div class="row"><button class="go" id="use">Usar esta referência</button><button class="ghost" id="swap">Trocar</button><button class="ghost" id="ign">Ignorar referência</button></div>`;
-    say(['Comparei sua mix com a referência faixa por faixa 🔍','No master você escolhe se quer copiar ela ou usar o padrão do estilo.']);
+    say(['Comparei sua mix com a referência faixa por faixa','No master você escolhe se quer copiar ela ou usar o padrão do estilo.']);
     $('#use').onclick=()=>go(idx('mst'));$('#swap').onclick=()=>{T.ref={};refView()};$('#ign').onclick=()=>{T.ref={};go(idx('mst'))};return;
   }
   $('#stage').innerHTML=`<div class="kick">Mix · opcional</div><h2>Fase ${S.phase+1} · Referência</h2><p class="sub">Suba uma música que soa como você quer: áudio ou vídeo (eu leio só o áudio). Eu copio o <b>equilíbrio de timbre</b> e o <b>volume</b> dela no master. Se preferir, pule.</p>
    <label class="drop" id="drop"><svg viewBox="0 0 48 48" fill="none" stroke="var(--brand)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 32V8M14 18l10-10 10 10M8 32v8h32v-8"/></svg>Toque para escolher a música de referência<span style="font-weight:600;color:var(--soft);font-size:14px">MP3, M4A, WAV ou vídeo MP4/MOV</span><input type="file" id="file" accept="audio/*,video/*,.mp3,.m4a,.wav,.mp4,.mov"></label>
    <div class="row"><button class="ghost" id="skip">Pular, sem referência</button></div><p class="hint">Use um arquivo seu. Links do YouTube não funcionam aqui.</p>`;
-  say(['Quer usar uma <b>referência</b>? 🎧','Escolha uma música com voz e violão parecida com o que você quer. Pode ser um vídeo também.']);
+  say(['Quer usar uma <b>referência</b>?','Escolha uma música com voz e violão parecida com o que você quer. Pode ser um vídeo também.']);
   const fi=$('#file'),dr=$('#drop');
   const ld=async(f,auto)=>{
     $('#stage').innerHTML=`<h2>Referência</h2><p class="sub"><span class="spin"></span><span id="st">Abrindo ${esc(f.name)}…</span></p>`;
-    say(['Deixa eu ouvir essa referência… 🎧']);
-    try{if(f.size>400e6)throw new Error('arquivo muito grande ('+Math.round(f.size/1e6)+' MB)');let ab=await f.arrayBuffer();status('Lendo o áudio…');
-      const dc=new OAC(2,1,44100);let raw=await new Promise((res,rej)=>{const p=dc.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej)});ab=null;
+    say(['Deixa eu ouvir essa referência…']);
+    try{let raw=null;if(isVideoFile(f)){try{raw=(await videoAudio(f,true)).raw}catch(e){if(e.friendly)throw e}}
+      if(!raw){if(f.size>400e6)throw new Error('arquivo muito grande ('+Math.round(f.size/1e6)+' MB)');let ab=await f.arrayBuffer();status('Lendo o áudio…');
+      const dc=new OAC(2,1,44100);raw=await new Promise((res,rej)=>{const p=dc.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej)});ab=null}
       if(raw.duration>120)raw=excerpt(raw,120);
       status('Medindo volume e timbre…');await wait(30);
       const L=await lufs(raw),tg=await tonal(raw),mixTn=await tonal(mixb),fl=blocks(mono(raw),.05).pct(.1);
-      T.ref={name:f.name,short:f.name.replace(/\.[^.]+$/,'').slice(0,40),lufs:L,lufsT:clamp(L,-16,-10),tg,mixTn,noisy:fl>-52,spec:await spec(raw)};raw=null;
+      T.ref={name:f.name,short:f.name.replace(/\.[^.]+$/,'').slice(0,40),lufs:L,lufsT:clamp(L,-16,-10),tg,mixTn,noisy:fl>-52&&(noiseDominant(raw)||quietFlat(raw)>.3),spec:await spec(raw)};raw=null;
       dbPut('lastref',{name:f.name,file:f}).catch(()=>{});if(auto){go(idx('mst'));return}refView();
-    }catch(e){if(auto){T.ref={};go(idx('mst'));return}refView();say(['Não consegui ler o áudio desse arquivo 😕','Tente um MP3 ou M4A, ou um vídeo MP4.']);const h=$('.hint');if(h)h.textContent='Detalhe técnico: '+String(e&&e.message||e).slice(0,160)}
+    }catch(e){if(auto){T.ref={};go(idx('mst'));return}refView();say(['Não consegui ler o áudio desse arquivo','Tente um MP3 ou M4A, ou um vídeo MP4.']);const h=$('.hint');if(h)h.textContent='Detalhe técnico: '+String(e&&e.message||e).slice(0,160)}
   };
   fi.onchange=()=>fi.files[0]&&ld(fi.files[0]);
   dr.ondragover=e=>{e.preventDefault();dr.classList.add('over')};dr.ondragleave=()=>dr.classList.remove('over');
@@ -1308,7 +1787,7 @@ function styleView(){
    <div class="styles">${cards(STY,S.style)}</div><div class="row"><button class="go" id="next" ${S.style?'':'disabled'}>${S.form==='master'?'Começar':'Começar a mix da voz'}</button></div>`;
   say(['Qual é a <b>pegada</b> da sua música?','Isso só define minhas sugestões. Você vai ouvir e escolher tudo.']);
   $$('.sty').forEach(b=>b.onclick=()=>{S.style=b.dataset.k;$$('.sty').forEach(x=>x.classList.toggle('on',x===b));$('#next').disabled=false;
-    say([{rock:'Rock! Voz com pegada 🤘',sert:'Sertanejo! Voz brilhante e na frente 🤠',mpb:'MPB! Natural e cheia de dinâmica 🎶',pag:'Pagode! Voz quente, clima de roda 🥁',gosp:'Gospel! Voz cheia e brilhante, ambiência de templo 🙌'}[S.style]])});
+    say([{rock:'Rock! Voz com pegada',sert:'Sertanejo! Voz brilhante e na frente',mpb:'MPB! Natural e cheia de dinâmica',pag:'Pagode! Voz quente, clima de roda',gosp:'Gospel! Voz cheia e brilhante, ambiência de templo'}[S.style]])});
   $('#next').onclick=()=>go(S.phase+1);
 }
 function typeView(){
@@ -1334,11 +1813,19 @@ function autoShow(pi){
 }
 function autoHide(){AUTO.on=false;AUTO.list=[];AUTO.done=[];const o=$('#auto');if(o)o.remove()}
 let stepToken=0;
+function roomBox(st){ // "O que eu medi na gravação": aparece nos passos de ambiência
+  if(!st.ask)return'';const own=T[st.ask].room,rm=own||(st.ask.startsWith('vio')?T.voz.room:null);if(!rm)return'';
+  const lab={seca:'Seca',pouca:'Um pouco de sala',muita:'Bastante sala'}[rm.cat],who=own?'n'+NM[st.ask][0]:'na voz (gravada junto)';
+  return`<div class="scr" style="margin-bottom:14px"><div class="vtop"><b style="font-size:15px">O que eu medi na gravação</b><span class="mono vlab">${lab}</span></div>
+   <div style="position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--well),#7a4a33 60%,#ef6a2a)" aria-hidden="true"><i style="position:absolute;left:${Math.round(rm.pos*100)}%;top:-5px;width:4px;height:22px;border-radius:2px;background:var(--screenInk);transform:translateX(-50%)"></i></div>
+   <div style="display:flex;justify-content:space-between;font-size:12px" class="vlab"><span>Seca</span><span>Um pouco de sala</span><span>Muita sala</span></div>
+   <span class="vlab">Medido ${who}. Ambiência é a sensação de cantar num lugar, e não colado no ouvido de quem escuta.</span></div>`;
+}
 async function stepView(st,t,pi){
   const tr=T[t],tok=++stepToken;S.oc={};S.ab='B';
   if(t==='mix'&&(S.noGuitar||!T.vio.cur)){T.mix.cur=T.voz.cur;go(idx('ref'));return}
-  if(autoHere(pi)&&st.ask&&T[st.ask].hasRev==null)T[st.ask].hasRev=false; // no modo rápido assume gravação seca
-  if(st.ask&&T[st.ask].hasRev==null){
+  if(st.ask&&T[st.ask].hasRev==null){const rm=T[st.ask].room||(st.ask.startsWith('vio')?T.voz.room:null);T[st.ask].hasRev=!!(rm&&rm.cat==='muita')} // medido sozinho: ninguém precisa saber o que é reverb
+  if(false){
     $('#stage').innerHTML=`<div class="kick">${phaseLabel(pi)}</div><h2>Fase ${pi+1} · ${st.n}</h2><p class="sub">${st.what}</p><div class="ask">${NM[st.ask][1]} já tem reverb?</div><div class="row"><button class="go" id="yes">Sim, já tem</button><button class="ghost" id="no">Não, está seco</button><button class="ghost" id="dk">Não sei</button></div>`;
     say([st.intro,`Antes, me diz: <b>${NM[st.ask][0]} já tem reverb?</b>`]);
     const ans=v=>{T[st.ask].hasRev=v;stepView(st,t,pi)};$('#yes').onclick=()=>ans(true);$('#no').onclick=()=>ans(false);$('#dk').onclick=()=>ans(false);
@@ -1353,7 +1840,7 @@ async function stepView(st,t,pi){
   }
   const opts=st.opts(),[rk,why]=st.rec(),sel=(tr.choices&&tr.choices[st.k])||rk;
   $('#stage').innerHTML=`<div class="kick">${phaseLabel(pi)}</div><h2>Fase ${pi+1} · ${st.n}</h2><p class="sub">${st.what}</p>
-   <div class="opts">${Object.entries(opts).map(([k,o])=>`<button class="opt" data-k="${k}"><strong>${o.t}</strong><span>${o.d}</span>${k===rk?'<em>sugestão do Palheta</em>':''}</button>`).join('')}</div>
+   ${roomBox(st)}<div class="opts">${Object.entries(opts).map(([k,o])=>`<button class="opt" data-k="${k}"><strong>${o.t}</strong><span>${o.d}</span>${k===rk?'<em>sugestão do Palheta</em>':''}</button>`).join('')}</div>
    <div class="abwrap"><div class="ab" role="group" aria-label="Comparar"><button data-m="A">${st.antesLabel||'Antes'}</button><button data-m="B" id="bLbl">Depois</button></div><span class="playing-now" id="nowp"></span></div>
    ${st.pans?`<div class="pans">${[...VOX(),...GTR()].map(t=>`<label class="panrow"><span>${LBL[t]}</span><input type="range" min="-100" max="100" step="5" value="${Math.round(panOf(t)*100)}" data-pan="${t}" aria-label="Posição: ${LBL[t]}"><b id="pv-${t}"></b></label>`).join('')}<p class="hint">Posição de cada canal: arraste para a esquerda ou para a direita.</p></div>`:''}
    ${st.bpm?`<div class="row bpmrow"><label>Andamento <input id="bpm" type="number" min="50" max="200" value="${S.bpm}" inputmode="numeric"> BPM</label><button class="ghost" id="tap">Toque no ritmo</button></div>`:''}
@@ -1406,23 +1893,51 @@ function done(){
   const fin=T.mst.cur;if(!fin){go(idx('mst'));return}
   const sumRows=(steps,tr)=>steps.filter(s=>tr.choices&&tr.choices[s.k]).map(s=>`<div><span>${s.n}</span><b>${s.opts()[tr.choices[s.k]].t}</b></div>`).join('');
   const name=((S.form==='master'?T.full.name:T.voz.name)||'mix').replace(/\.[^.]+$/,'').replace(/[^\p{L}\p{N} _-]+/gu,' ').replace(/\s+/g,' ').trim()||'mix';
-  $('#stage').innerHTML=`<div class="kick">Pronta</div><h2>Sua música está pronta! 🎉</h2><p class="sub">Estilo <b style="color:${STY[S.style].c}">${STY[S.style].t}</b>${S.gtype&&!S.noGuitar&&S.form!=='master'?` · violão <b style="color:${GT[S.gtype].c}">${GT[S.gtype].t}</b>`:''} · ${FORMS[S.form].t}</p>
-   ${playerHTML}<p class="meter" id="meter">${fin.info||''}</p>
-   <div class="row" style="margin-top:6px"><span style="font-weight:800">Final da música</span><div class="ab" role="group" aria-label="Final da música" style="margin-top:0"><button data-fo="0">Natural</button><button data-fo="3">Fade 3 s</button><button data-fo="6">Fade 6 s</button></div></div>
-   <div class="rep" id="rep"><p><span class="spin"></span>Conferindo a entrega…</p></div>
-   <div class="sum">${['voz','voz2','vio','vio2','full'].filter(t=>T[t].choices&&Object.keys(T[t].choices).length&&(!t.startsWith('vio')||!S.noGuitar)).map(t=>`<h3>${LBL[t]}</h3>${sumRows(STEPS[t],T[t])}`).join('')}${S.form!=='master'&&!S.noGuitar?`<h3>Mix</h3>${sumRows([MIXSTEP],T.mix)}`:''}${sumRows([MASTER],T.mst)}</div>
+  const SICO={limpeza:'M4 6h16M7 12h10M10 18h4',eq:'M6 4v16M12 4v16M18 4v16M4 9h4M10 15h4M16 7h4',comp:'M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4',sat:'M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-4 2-6 5-10z',deess:'M4 17c4-10 12-10 16 0M8 13h8',amb:'M3 12c3-4 6-4 9 0s6 4 9 0M3 17c3-4 6-4 9 0s6 4 9 0',enc:'M8 4v16M16 4v16M4 8h8M12 16h8',mst:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.8 6.7 19.4l1.2-6L3.4 9.3l6-.7z'};
+  const icoOf=k=>{const m={glimpeza:'limpeza',flimp:'limpeza',timbre:'eq',feq:'eq',gdin:'comp',fdin:'comp',gsat:'sat',fsat:'sat',fdeess:'deess',gamb:'amb',famb:'amb',gst:'enc',fst:'enc'};const d=SICO[m[k]||k]||SICO.eq;return`<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></span>`};
+  const doneRows=(steps,tr)=>steps.filter(s=>tr.choices&&tr.choices[s.k]).map(s=>`<div class="dl-i">${icoOf(s.k)}<div><b>${s.n}</b><span>${s.opts()[tr.choices[s.k]].t}</span></div></div>`).join('');
+  $('#stage').innerHTML=`<div class="kick">Passo final · Master</div><h2>Sua música está pronta</h2><p class="sub">Estilo <b style="color:${STY[S.style].c}">${STY[S.style].t}</b>${S.gtype&&!S.noGuitar&&S.form!=='master'?` · violão <b style="color:${GT[S.gtype].c}">${GT[S.gtype].t}</b>`:''} · ${FORMS[S.form].t}</p>
+   <div class="vol" id="vol"><div class="scr"><p class="vlab" style="margin:0"><span class="spin"></span>Medindo o volume final…</p></div></div>
+   <div class="panel" id="lpanel"><h3>Antes e depois</h3><p class="hint" style="margin-top:0">Do jeito que você gravou até o pronto, no mesmo ponto da música.</p><div class="row" style="margin-top:8px"><div class="ab" role="group" aria-label="O que ouvir" style="margin-top:0"><button data-fab="A">Como você gravou</button><button data-fab="B">Pronto</button></div></div><label class="chk"><input type="checkbox" id="fmatch" checked><span><b>Mesmo volume nos dois</b><small>Para comparar a qualidade, não só o volume.</small></span></label>${playerHTML}<p class="meter" id="meter">${fin.info||''}</p>
+   <div class="row" style="margin-top:6px"><span style="font-weight:800">Final da música</span><div class="ab" role="group" aria-label="Final da música" style="margin-top:0"><button data-fo="0">Natural</button><button data-fo="3">Fade 3 s</button><button data-fo="6">Fade 6 s</button></div></div></div>
+   <div class="panel"><h3>O que foi feito na sua música</h3><div class="dlist">${['voz','voz2','vio','vio2','full'].filter(t=>T[t].choices&&Object.keys(T[t].choices).length&&(!t.startsWith('vio')||!S.noGuitar)).map(t=>`<h4>${LBL[t]}</h4>${doneRows(STEPS[t],T[t])}`).join('')}${S.form!=='master'&&!S.noGuitar?`<h4>Mix</h4>${doneRows([MIXSTEP],T.mix)}`:''}<h4>Master</h4>${doneRows([MASTER],T.mst)}</div></div>
    <div class="row dl" ${dl?'':'hidden'}><span style="font-weight:800">Formato</span><div class="ab" role="group" aria-label="Formato do arquivo" style="margin-top:0"><button data-f="mp3" class="${S.fmt!=='wav'?'on':''}">MP3 320</button><button data-f="wav" class="${S.fmt==='wav'?'on':''}">WAV 24-bit</button></div></div>
    <div class="row"><button class="go dl" id="save" ${dl?'':'hidden'}>Baixar a música</button>${S.form!=='master'?`<button class="ghost dl" id="savev" ${dl?'':'hidden'}>Baixar só a voz</button>`:''}<button class="ghost" id="redo">Refazer um passo</button><button class="ghost" id="newmix">Fazer nova mix</button></div>
-   <p class="hint" id="dlnote">${dl?'Os arquivos vêm dentro de um .zip, em WAV 24-bit.':'Toque nas fases da trilha lá em cima para voltar e mudar qualquer passo.'}</p>`;
-  say(['Fechou! 🎉 Sua música passou por todos os passos.','Dá o play e escuta. Se quiser mudar algo, toque na fase lá em cima.']);
-  S.fade=S.fade??0;let out=fin;
-  const pass=(ok,t)=>`<span class="${ok?'ok':'warn'}">${ok?'✓':'⚠'}</span>${t}`;
+   <p class="hint" id="dlnote">${dl?'Os arquivos vêm dentro de um .zip, em WAV 24-bit.':'Toque nas fases da trilha lá em cima para voltar e mudar qualquer passo.'}</p>
+   <details class="learn"><summary>Relatório completo de entrega</summary><div class="rep" id="rep"><p><span class="spin"></span>Conferindo a entrega…</p></div></details>${videoPanel(name)}`;
+  say(['Fechou! Sua música passou por todos os passos.','Dá o play e escuta. Se quiser mudar algo, toque na fase lá em cima.']);
+  S.fade=S.fade??0;let out=fin,orig=null,Lo=null,Lf=null;
+  const origMix=()=>{ // "como você gravou": as faixas cruas, no volume original, sem nenhum tratamento
+    if(S.form==='master'){const f=T.full;return f.base?scaled(f.base,un(f.an.lufs+20)):null}
+    const ts=[...VOX(),...GTR()].filter(t=>T[t].base&&T[t].an);if(!ts.length)return null;
+    const parts=ts.map(t=>({buf:T[t].base,g:un(T[t].an.lufs+20),pan:0})),sr=parts[0].buf.sampleRate;if(parts.some(x=>x.buf.sampleRate!==sr))return null;
+    return sum2(parts,Math.max(...parts.map(x=>x.buf.length)),sr)};
+  const finalPair=async o=>{
+    try{if(!orig){orig=origMix();if(orig)Lo=await lufs(orig)}}catch(e){orig=null}
+    if(!orig||orig.sampleRate!==o.sampleRate){setPair(o,null);pair.gA=1;return}
+    const st0=Math.round((o.cut?o.cut.start:0)*o.sampleRate),a=mk(2,o.length,o.sampleRate);
+    for(let c=0;c<2;c++){const s0=orig.getChannelData(Math.min(c,orig.numberOfChannels-1)),d=a.getChannelData(c);for(let i=0;i<o.length&&st0+i<s0.length;i++)d[i]=s0[st0+i]}
+    Lf=await lufs(o);const m=$('#fmatch'),match=!m||m.checked;let gA=match?un(Lf-Lo):1,gB=1;
+    const pk=stats(a).peak*gA;if(pk>.98){gB*=.98/pk;gA*=.98/pk}
+    pair={a,b:o,gA,gB}};
+  const abF=()=>{$$('[data-fab]').forEach(b=>b.classList.toggle('on',b.dataset.fab===S.ab));waveCol=S.ab==='A'?'#9a8270':'#2a9d6f';drawWave()};
+  S.ab='B';
+  const pass=(ok,t)=>`<i class="ic ic-${ok?'ok':'warn'}" style="margin-right:6px"></i>${t}`;
   const refresh=async()=>{
     $$('[data-fo]').forEach(b=>b.classList.toggle('on',+b.dataset.fo===S.fade));
-    stop();out=finish(fin,S.fade);S.finBuf=out;setPair(out,null);pair.gA=1;makePeaks(out);waveCol='#2a9d6f';marks=[];bindPlayer();
+    stop();out=finish(fin,S.fade);S.finBuf=out;await finalPair(out);makePeaks(out);marks=[];bindPlayer();abF();
     const rp=$('#rep');rp.innerHTML='<p><span class="spin"></span>Conferindo a entrega…</p>';await wait(30);
     const r=await report(out),fmtS=`${(r.sr/1000).toFixed(1).replace('.',',')} kHz · ${r.ch>1?'estéreo':'mono'}`;
-    rp.innerHTML=`<h3>Relatório de entrega</h3>
+    const okI=r.I>-15.5&&r.I<-12.5,pctOf=v=>clamp((v+24)/18*100,0,100);
+    const leds=Array.from({length:36},(_,i)=>{const v=-24+i*.5;if(v>r.I)return'<i></i>';const col=v>=-9?'#ff5a4a':v>=-13?'#ffc23d':v>=-15?'#5ee08b':'#2fd07a';return`<i style="background:${col};box-shadow:0 0 6px ${col}"></i>`}).join('');
+    const vo=$('#vol');if(vo)vo.innerHTML=`<div class="scr"><div class="vtop"><div><span class="vlab">Volume final</span><div class="vbig"><b>${n1(r.I)}</b><span>LUFS</span></div></div><span class="chip ${okI&&r.okTP?'':'w'}"><i class="ic ic-${okI&&r.okTP?'ok':'warn'}" style="color:inherit"></i>${okI&&r.okTP?'No padrão':'Confira'}</span></div>
+      <div class="msm" aria-hidden="true"><i style="width:${pctOf(r.I)}%"></i><u></u></div><div class="led" aria-hidden="true">${leds}</div>
+      <div class="scale mono" aria-hidden="true">${[-24,-20,-16,-14,-10,-6].map(v=>v===-14?`<b style="position:absolute;left:${pctOf(v)}%;transform:translateX(-50%)">-14</b>`:`<span style="left:${pctOf(v)}%">${v}</span>`).join('')}</div>
+      <span class="vlab">Faixa verde: o volume que Spotify, YouTube e Instagram usam.</span></div>
+      <div class="tiles"><div class="tile"><span>Pico real</span><b>${n1(r.tp)}<small>dBTP</small></b><em class="${r.okTP?'':'w'}">${r.okTP?'Sem distorção':'Alto demais'}</em></div>
+      <div class="tile"><span>Dinâmica</span><b>${n1(r.LRA)}<small>LU</small></b><em class="${r.LRA>=3?'':'w'}">${r.LRA>=3?'Natural':'Bem apertada'}</em></div>
+      <div class="tile"><span>No celular</span><b>${r.ch>1?'-'+n1(r.monoLoss):'mono'}<small>${r.ch>1?'dB':''}</small></b><em class="${r.monoLoss<1.5?'':'w'}">${r.monoLoss<1.5?'Soa bem':'Perde um pouco'}</em></div></div>`;
+    rp.innerHTML=`
      <div class="sum">
       <div><span>${pass(true,'Volume integrado')}</span><b>${n1(r.I)} LUFS</b></div>
       <div><span>${pass(r.okTP,'Pico real')}</span><b>${n1(r.tp)} dBTP</b></div>
@@ -1431,14 +1946,16 @@ function done(){
       <div><span>${pass(true,'Início e fim limpos')}</span><b>${n1(out.cut.start)} s / ${n1(out.cut.end)} s cortados</b></div>
       <div><span>${pass(true,'Duração e formato')}</span><b>${fmt(r.dur)} · ${fmtS}</b></div>
      </div>
-     <div class="plats">${['Spotify','Apple Music','YouTube','Deezer','Amazon Music'].map(p=>`<span class="${r.okTP?'ok':'warn'}">${r.okTP?'✓':'⚠'} ${p}</span>`).join('')}</div>
-     <p class="hint">${r.okTP?(r.I>-14?`Master mais alto que -14 LUFS: as plataformas vão abaixar o volume, e por isso o pico precisa ficar abaixo de -2 dBTP. Está ok.`:`Pronto para distribuir: volume e pico dentro do que as plataformas pedem.`):`O pico real passou de ${r.lim} dBTP. Volte ao Master e gere de novo.`}</p>`;
+     <div class="plats">${['Spotify','Apple Music','YouTube','Deezer','Amazon Music'].map(p=>`<span class="${r.okTP?'ok':'warn'}"><i class="ic ic-${r.okTP?'ok':'warn'}"></i> ${p}</span>`).join('')}</div>
+     <p class="hint">${r.okTP?(r.I>-13.9?`Master mais alto que -14 LUFS: as plataformas vão abaixar o volume, e por isso o pico precisa ficar abaixo de -2 dBTP. Está ok.`:`Pronto para distribuir: volume e pico dentro do que as plataformas pedem.`):`O pico real passou de ${r.lim} dBTP. Volte ao Master e gere de novo.`}</p>`;
   };
   $$('[data-fo]').forEach(b=>b.onclick=()=>{S.fade=+b.dataset.fo;saveState();refresh()});
+  $$('[data-fab]').forEach(b=>b.onclick=()=>{S.ab=b.dataset.fab;mix();abF()});
+  const fm=$('#fmatch');if(fm)fm.onchange=async()=>{const was=P.playing;halt();await finalPair(S.finBuf||out);if(was)play();else mix(true)};
   refresh();
   $('#redo').onclick=()=>back(PH.findIndex(p=>p.step));
   $('#newmix').onclick=async e=>{const b=e.currentTarget; // confirma na própria tela (janelas de confirmação são bloqueadas em alguns lugares)
-    if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Toque de novo para confirmar';const n=$('#dlnote');if(n)n.textContent='Baixe esta música antes: ao começar uma nova mix, o projeto atual será apagado deste aparelho.';say(['Já baixou sua música? 🎧','Ao começar uma <b>nova mix</b>, este projeto é apagado do aparelho.']);setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Fazer nova mix'}},6000);return}
+    if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Toque de novo para confirmar';const n=$('#dlnote');if(n)n.textContent='Baixe esta música antes: ao começar uma nova mix, o projeto atual será apagado deste aparelho.';say(['Já baixou sua música?','Ao começar uma <b>nova mix</b>, este projeto é apagado do aparelho.']);setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Fazer nova mix'}},6000);return}
     try{await dbClear()}catch(x){}location.reload()};
   const fmtNote=()=>{const n=$('#dlnote');if(n)n.textContent=S.fmt==='wav'&&dl&&dl.own?'WAV 24-bit, direto: a qualidade original do master.':S.fmt==='wav'?'O WAV vem dentro de um .zip: por segurança, o app aqui no Claude só pode entregar WAV assim. Publicado no seu próprio endereço, ele sai direto.':'MP3 em 320 kbps: o melhor MP3 possível, abre em qualquer aparelho.'};
   S.fmt=S.fmt||'mp3';if(dl)fmtNote();
@@ -1450,6 +1967,7 @@ function done(){
       note.textContent='Arquivo salvo!'}
     catch(e){note.textContent=e&&e.code==='declined'?'Download cancelado.':e&&e.mp3?'Não consegui carregar o gerador de MP3 agora. Tente de novo com internet, ou baixe em WAV.':'Não consegui salvar o arquivo aqui.'}};
   $('#save').onclick=()=>save(S.finBuf||fin,`${name} - mix ${STY[S.style].t}`);
+  if($('#vbox'))bindVideo(name);
   const sv=$('#savev');if(sv)sv.onclick=()=>save(finish(limit(scaled(T.voz.cur,un(-1.6)/Math.max(1e-6,stats(T.voz.cur).peak)),un(-1.6)),0),`${name} - voz tratada`);
 }
 /* ================= acabamento e relatório ================= */
@@ -1482,7 +2000,7 @@ async function loudStats(buf){ // integrado, faixa dinâmica (LRA) e máximo de 
 async function report(buf){
   const ls=await loudStats(buf),tp=truePeak(buf);let monoLoss=0;
   if(buf.numberOfChannels>1){const m=mono(buf);monoLoss=ls.I-(await lufs(m))-3.01;monoLoss=Math.max(0,monoLoss)}
-  const lim=ls.I>-14?-2:-1,okTP=tp<=lim+.05;
+  const lim=ls.I>-13.9?-2:-1,okTP=tp<=lim+.05; // -14 medido com arredondamento conta como -14
   return{...ls,tp,monoLoss,okTP,lim,dur:buf.duration,sr:buf.sampleRate,ch:buf.numberOfChannels};
 }
 /* ================= exportação ================= */
@@ -1558,17 +2076,17 @@ function gateCss(){if($('#gcss'))return;const s=document.createElement('style');
 #gate .gin{max-width:560px;margin:0 auto;padding:28px 18px 40px}
 #gate .ghead{display:flex;gap:14px;align-items:center}
 #gate .ghead svg{width:74px;height:86px;flex:none}
-#gate h1{font-size:34px;color:var(--brand2)}
+#gate h1{font-size:32px;color:var(--ink)}
 #gate .lead{font-size:18px;font-weight:600;margin:14px 0 4px}
 #gate ul{margin:8px 0 0;padding-left:20px}#gate li{margin:4px 0}
-#gate .gbox{margin-top:20px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 6px 0 var(--line)}
+#gate .gbox{margin-top:20px;background:var(--cardBg);border:1px solid var(--line);border-radius:var(--rad);padding:18px;box-shadow:var(--shadow)}
 #gate label{display:block;font-weight:700;font-size:14px;margin-top:10px}
 #gate input{width:100%;font:inherit;font-size:17px;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}
 #gate .gmsg{min-height:22px;margin-top:10px;font-weight:700;color:var(--brand2)}
 #gate .tabs{display:flex;gap:8px}#gate .tabs button{flex:1;background:transparent;border:2px solid var(--line);font-weight:800}
-#gate .tabs button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+#gate .tabs button[aria-pressed=true]{background:var(--btn);border-color:var(--brand);color:var(--btnInk)}
 #gate .link{background:none;min-height:0;padding:6px 0;text-decoration:underline;font-weight:700;color:var(--soft)}
-.acct{display:flex;gap:8px;align-items:center}.acct button{min-height:36px;padding:4px 12px;background:rgba(255,255,255,.2);color:#fff;font-weight:800;font-size:14px}
+.acct{display:flex;gap:8px;align-items:center}.acct button{min-height:36px;padding:4px 12px;background:var(--btn2);border:1.5px solid var(--line2);color:var(--ink);font-weight:700;font-size:14px;box-shadow:var(--keysh2)}
 #adm{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);overflow:auto}#adm .gin{max-width:640px;margin:24px auto;background:var(--card);border-radius:22px;padding:18px}
 #adm table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}#adm td,#adm th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:middle}
 #adm input,#adm select{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
@@ -1617,7 +2135,7 @@ function gateView(mode,msg){
 async function enter(){const a=await checkAccess();if(a.ok)openApp();else gateView('noacc')}
 let started=false;
 function openApp(){const g=$('#gate');if(g)g.remove();acctBar();if(!started){started=true;go(0)}}
-function acctBar(){if(IN_CLAUDE||$('.acct'))return;const w=$('header .wrap'),d=document.createElement('div');d.className='acct';
+function acctBar(){if(IN_CLAUDE||$('.acct'))return;gateCss();const w=$('header .wrap'),d=document.createElement('div');d.className='acct';
   d.innerHTML=`${ACC&&ACC.admin?'<button id="badm">Cortesias</button>':''}<button id="bout">Sair</button>`;w.appendChild(d);
   $('#bout').onclick=()=>{if(confirm('Sair da sua conta neste aparelho?'))logout()};const b=$('#badm');if(b)b.onclick=admin}
 async function logout(){try{if(SES)await sb('/auth/v1/logout',{method:'POST'})}catch(e){}SES=null;ACC=null;ls.del(GK);ls.del(GOK);const a=$('.acct');if(a)a.remove();gateView('login')}
@@ -1665,7 +2183,7 @@ async function admin(){
     <div class="row"><input id="ae" type="email" placeholder="email@exemplo.com" autocapitalize="off" style="flex:1 1 220px"><select id="ad"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="0">Para sempre</option></select><button class="go" id="aok">Liberar</button></div>
     <div class="gmsg" id="amsg" role="status" style="color:var(--brand2);font-weight:700;min-height:22px;margin-top:8px">${msg||''}</div>
     <table><thead><tr><th>E-mail</th><th>Origem</th><th>Vale até</th><th>Situação</th><th></th></tr></thead><tbody>${rows.map(r=>{const vence=r.expira&&new Date(r.expira).getTime()<now,on=r.status==='ativo'&&!vence;
-      return`<tr><td>${esc(r.email)}</td><td><span class="tag">${esc(r.origem)}</span></td><td>${fmt(r.expira)}</td><td>${on?'✅ ativo':vence?'⏰ venceu':'⛔ bloqueado'}</td><td><button class="ghost" style="min-height:36px;padding:4px 10px" data-tog="${esc(r.email)}" data-on="${on?1:0}">${on?'Bloquear':'Liberar'}</button></td></tr>`}).join('')||'<tr><td colspan="5">Ninguém na lista ainda.</td></tr>'}</tbody></table></div>`;
+      return`<tr><td>${esc(r.email)}</td><td><span class="tag">${esc(r.origem)}</span></td><td>${fmt(r.expira)}</td><td>${on?'<i class="ic ic-ok"></i> ativo':vence?'<i class="ic ic-clock"></i> venceu':'<i class="ic ic-no"></i> bloqueado'}</td><td><button class="ghost" style="min-height:36px;padding:4px 10px" data-tog="${esc(r.email)}" data-on="${on?1:0}">${on?'Bloquear':'Liberar'}</button></td></tr>`}).join('')||'<tr><td colspan="5">Ninguém na lista ainda.</td></tr>'}</tbody></table></div>`;
     $('#ax').onclick=()=>d.remove();
     $('#aok').onclick=async()=>{const m=$('#ae').value.trim().toLowerCase(),dias=+$('#ad').value;if(!/^\S+@\S+\.\S+$/.test(m))return $('#amsg').textContent='Confira o e-mail.';
       try{await sb('/rest/v1/acessos?on_conflict=email',{method:'POST',prefer:'resolution=merge-duplicates',body:{email:m,status:'ativo',origem:'cortesia',expira:dias?new Date(Date.now()+dias*864e5).toISOString():null,atualizado:new Date().toISOString()}});draw(`Liberado: ${m} (${dias?dias+' dias':'para sempre'}).`)}catch(e){$('#amsg').textContent=ERR(e)}};
